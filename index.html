@@ -10,7 +10,6 @@
 :root {
   --navy:#061b3b;
   --blue:#0755a5;
-  --panel:#0b3670;
   --border:#3976b5;
   --cyan:#00e5ff;
   --yellow:#ffe45c;
@@ -18,8 +17,7 @@
   --red:#ff6975;
   --white:#f3f8ff;
 }
-
-* { box-sizing:border-box; }
+* {box-sizing:border-box}
 
 body {
   margin:0;
@@ -29,7 +27,6 @@ body {
   font-family:Arial,Helvetica,sans-serif;
   min-height:100vh;
 }
-
 header {
   display:flex;
   justify-content:space-between;
@@ -37,40 +34,26 @@ header {
   gap:12px;
   margin-bottom:16px;
 }
-
 .brand {
   font-size:clamp(22px,3vw,36px);
   font-weight:900;
   letter-spacing:1px;
 }
-
-.brand span { color:var(--yellow); }
-
+.brand span {color:var(--yellow)}
 .subtitle {
   font-size:11px;
   letter-spacing:2px;
   margin-top:5px;
   color:#c8dcf4;
 }
-
 .live {
   text-align:right;
   font-size:12px;
   color:var(--green);
   font-weight:bold;
 }
-
-#clock {
-  font-size:18px;
-  color:white;
-  margin-top:4px;
-}
-
-#date {
-  font-size:10px;
-  color:#c5d9f1;
-  margin-top:3px;
-}
+#clock {font-size:18px;color:white;margin-top:4px}
+#date {font-size:10px;color:#c5d9f1;margin-top:3px}
 
 .stats {
   display:grid;
@@ -78,7 +61,6 @@ header {
   gap:10px;
   margin:14px 0;
 }
-
 .stat {
   background:linear-gradient(145deg,#104b91,#082c60);
   border:1px solid var(--border);
@@ -86,7 +68,6 @@ header {
   padding:13px;
   min-width:0;
 }
-
 .stat label {
   display:block;
   font-size:10px;
@@ -94,18 +75,16 @@ header {
   color:#d4e8ff;
   letter-spacing:.5px;
 }
-
 .num {
   font-size:clamp(23px,3vw,34px);
   font-weight:900;
   margin-top:7px;
   color:var(--yellow);
 }
-
-#nWork { color:var(--cyan); }
-#nReady { color:var(--green); }
-#nDone { color:#dceaff; }
-#nCancelled { color:var(--red); }
+#nWork {color:var(--cyan)}
+#nReady {color:var(--green)}
+#nDone {color:#dceaff}
+#nCancelled {color:var(--red)}
 
 .board {
   display:grid;
@@ -113,7 +92,6 @@ header {
   gap:10px;
   align-items:stretch;
 }
-
 .column {
   min-width:0;
   min-height:220px;
@@ -122,17 +100,15 @@ header {
   border-radius:12px;
   padding:10px;
 }
-
 .column h3 {
   margin:0 0 10px;
   font-size:12px;
   letter-spacing:.5px;
 }
-
-.new h3 { color:var(--yellow); }
-.work h3 { color:var(--cyan); }
-.ready h3 { color:var(--green); }
-.done h3 { color:#dceaff; }
+.new h3 {color:var(--yellow)}
+.work h3 {color:var(--cyan)}
+.ready h3 {color:var(--green)}
+.done h3 {color:#dceaff}
 
 .order-card {
   background:linear-gradient(145deg,#104783,#082c5d);
@@ -143,20 +119,17 @@ header {
   margin-bottom:9px;
   overflow-wrap:anywhere;
 }
-
 .order-title {
   font-size:12px;
   font-weight:900;
   margin-bottom:5px;
   color:white;
 }
-
 .order-info {
   font-size:10px;
   line-height:1.6;
   color:#d7eaff;
 }
-
 .status-tag {
   display:inline-block;
   margin-top:6px;
@@ -167,13 +140,11 @@ header {
   font-size:9px;
   font-weight:bold;
 }
-
 .empty {
   font-size:10px;
   color:#b9d0eb;
   padding:8px 2px;
 }
-
 .footer {
   margin-top:12px;
   background:#0a3974;
@@ -185,7 +156,6 @@ header {
   font-weight:bold;
   color:var(--yellow);
 }
-
 .controls {
   display:flex;
   align-items:center;
@@ -193,7 +163,6 @@ header {
   gap:7px;
   margin-top:9px;
 }
-
 button {
   border:0;
   border-radius:7px;
@@ -204,22 +173,9 @@ button {
   color:#06254a;
   background:#13c8ed;
 }
-
-button.secondary {
-  background:#5798dc;
-  color:white;
-}
-
-button.logout {
-  background:#d64c5c;
-  color:white;
-}
-
-#connection {
-  font-size:10px;
-  color:var(--green);
-}
-
+button.secondary {background:#5798dc;color:white}
+button.logout {background:#d64c5c;color:white}
+#connection {font-size:10px;color:var(--green)}
 .note {
   text-align:center;
   font-size:9px;
@@ -227,7 +183,7 @@ button.logout {
   margin-top:9px;
 }
 
-/* Login screen */
+/* LOGIN */
 #loginScreen {
   position:fixed;
   inset:0;
@@ -238,7 +194,6 @@ button.logout {
   align-items:center;
   padding:20px;
 }
-
 .login-box {
   width:min(360px,100%);
   background:#082b5c;
@@ -248,19 +203,9 @@ button.logout {
   text-align:center;
   box-shadow:0 15px 45px #0008;
 }
-
-.login-box h2 {
-  margin:0 0 8px;
-  font-size:23px;
-}
-
-.login-box h2 span { color:var(--yellow); }
-
-.login-box p {
-  font-size:12px;
-  color:#c6dcf5;
-}
-
+.login-box h2 {margin:0 0 8px;font-size:23px}
+.login-box h2 span {color:var(--yellow)}
+.login-box p {font-size:12px;color:#c6dcf5}
 .login-box input {
   width:100%;
   padding:13px;
@@ -271,29 +216,18 @@ button.logout {
   color:white;
   font-size:15px;
 }
-
-.login-box button {
-  width:100%;
-  padding:13px;
-  font-size:13px;
-}
-
-#error {
-  color:#ff8b94;
-  font-size:11px;
-  margin-top:10px;
-}
+.login-box button {width:100%;padding:13px;font-size:13px}
+#error {color:#ff8b94;font-size:11px;margin-top:10px}
 
 @media(max-width:900px) {
-  .stats { grid-template-columns:repeat(3,minmax(0,1fr)); }
-  .board { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .stats {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .board {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-
 @media(max-width:520px) {
-  body { padding:9px; }
-  header { align-items:flex-start; }
-  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .board { grid-template-columns:1fr; }
+  body {padding:9px}
+  header {align-items:flex-start}
+  .stats {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .board {grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -408,15 +342,31 @@ function escapeHTML(value) {
   })[char]);
 }
 
+/* UPDATED ZEPiO STATUS MAPPING */
 function statusGroup(status) {
-  const s = String(status || "").toLowerCase();
+  const s = String(status || "")
+    .toLowerCase()
+    .trim()
+    .replace(/[-_]+/g," ");
 
-  // Check cancellation FIRST so cancelled orders never enter active columns.
-  if (/cancel|reject|void/.test(s)) return "cancelled";
-  if (/ready|pickup|pick up/.test(s)) return "ready";
-  if (/complete|delivered|closed/.test(s)) return "done";
-  if (/process|progress|repairing|working|assigned/.test(s)) return "work";
+  // Cancelled orders
+  if (/cancel|reject|void/.test(s))
+    return "cancelled";
 
+  // Ready for pickup
+  if (/ready|pickup|pick up/.test(s))
+    return "ready";
+
+  // Completed orders
+  if (/complete|delivered|closed/.test(s))
+    return "done";
+
+  // Processing and delivery statuses
+  if (
+    /process|progress|preparing|repairing|working|assigned|shipped|delivery/.test(s)
+  ) return "work";
+
+  // All other statuses remain pending
   return "new";
 }
 
@@ -513,17 +463,17 @@ function playNotification() {
     gain.connect(audioContext.destination);
 
     oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(880, audioContext.currentTime);
-    oscillator.frequency.setValueAtTime(1175, audioContext.currentTime + 0.15);
+    oscillator.frequency.setValueAtTime(880,audioContext.currentTime);
+    oscillator.frequency.setValueAtTime(1175,audioContext.currentTime+0.15);
 
-    gain.gain.setValueAtTime(0.001, audioContext.currentTime);
-    gain.gain.linearRampToValueAtTime(0.25, audioContext.currentTime + 0.03);
-    gain.gain.setValueAtTime(0.001, audioContext.currentTime + 0.5);
+    gain.gain.setValueAtTime(0.001,audioContext.currentTime);
+    gain.gain.linearRampToValueAtTime(0.25,audioContext.currentTime+0.03);
+    gain.gain.setValueAtTime(0.001,audioContext.currentTime+0.5);
 
     oscillator.start();
-    oscillator.stop(audioContext.currentTime + 0.55);
-  } catch (e) {
-    console.log("Sound unavailable", e);
+    oscillator.stop(audioContext.currentTime+0.55);
+  } catch(e) {
+    console.log("Sound unavailable",e);
   }
 }
 
@@ -537,7 +487,7 @@ async function enableSound() {
     $("soundButton").textContent = "🔊 SOUND ENABLED";
     $("soundButton").style.background = "#00d99a";
     playNotification();
-  } catch (e) {
+  } catch(e) {
     alert("Please allow sound in your browser.");
   }
 }
@@ -556,7 +506,7 @@ async function login(password) {
   $("loginButton").disabled = true;
 
   try {
-    const response = await fetch(API + "/dashboard-login", {
+    const response = await fetch(API+"/dashboard-login", {
       method:"POST",
       headers:{"Content-Type":"application/json"},
       body:JSON.stringify({password})
@@ -569,14 +519,14 @@ async function login(password) {
     }
 
     token = data.token;
-    sessionStorage.setItem(SESSION_KEY, token);
+    sessionStorage.setItem(SESSION_KEY,token);
 
     hideLogin();
     knownOrderIds = new Set();
     firstLoad = true;
     await loadOrders();
 
-  } catch (error) {
+  } catch(error) {
     $("error").textContent = error.message || "Unable to login.";
   } finally {
     $("loginButton").textContent = "LOGIN";
@@ -584,7 +534,7 @@ async function login(password) {
   }
 }
 
-$("loginForm").addEventListener("submit", event => {
+$("loginForm").addEventListener("submit",event => {
   event.preventDefault();
   login($("password").value);
 });
@@ -597,10 +547,10 @@ function logout() {
 }
 
 function orderCard(order) {
-  const orderNo = order.order_number || ("OD-" + order.order_id);
+  const orderNo = order.order_number || ("OD-"+order.order_id);
   const customer = order.customer_name || "Customer";
   const phone = order.customer_phone || "Not available";
-  const total = order.total ? "₹" + order.total : "Not available";
+  const total = order.total ? "₹"+order.total : "Not available";
   const items = formatItems(order.items_json);
   const updated = formatDate(order.updated_at);
   const status = order.status || "Unknown";
@@ -635,8 +585,6 @@ function renderOrders(orders) {
     groups[group].push(order);
   });
 
-  // Completed Today uses updated_at because the current database
-  // stores the last update time, not a separate creation timestamp.
   const completedToday = groups.done.filter(order =>
     isToday(order.updated_at)
   );
@@ -671,10 +619,10 @@ async function loadOrders() {
   $("connection").textContent = "● UPDATING...";
 
   try {
-    const response = await fetch(API + "/orders", {
+    const response = await fetch(API+"/orders", {
       method:"GET",
       headers:{
-        "Authorization":"Bearer " + token
+        "Authorization":"Bearer "+token
       }
     });
 
@@ -684,7 +632,7 @@ async function loadOrders() {
     }
 
     if (!response.ok) {
-      throw new Error("Unable to load orders. HTTP " + response.status);
+      throw new Error("Unable to load orders. HTTP "+response.status);
     }
 
     const data = await response.json();
@@ -695,7 +643,6 @@ async function loadOrders() {
 
     const orders = data.orders;
 
-    // Play sound only for newly appearing orders after the first load.
     const currentIds = new Set(
       orders.map(order => String(order.order_id))
     );
@@ -712,11 +659,12 @@ async function loadOrders() {
     firstLoad = false;
 
     renderOrders(orders);
+
     $("connection").textContent =
-      "● LIVE · LAST UPDATED " +
+      "● LIVE · LAST UPDATED "+
       new Date().toLocaleTimeString("en-IN");
 
-  } catch (error) {
+  } catch(error) {
     console.error(error);
     $("connection").textContent = "● CONNECTION ERROR";
   } finally {
@@ -742,7 +690,7 @@ function updateClock() {
 }
 
 updateClock();
-setInterval(updateClock, 1000);
+setInterval(updateClock,1000);
 
 if (token) {
   hideLogin();
@@ -753,7 +701,7 @@ if (token) {
 
 setInterval(() => {
   if (token) loadOrders();
-}, 10000);
+},10000);
 </script>
 
 </body>
