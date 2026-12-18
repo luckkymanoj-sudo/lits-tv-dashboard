@@ -164,7 +164,6 @@ button.logout {background:#d64c5c;color:white}
 
 <div class="footer">★ LAVANYA IT SOLUTIONS · LAPTOPS · DESKTOPS · PRINTERS · CCTV</div>
 <div class="controls">
-  <button id="soundButton" onclick="enableSound()">🔊 ENABLE SOUND</button>
   <button class="secondary" onclick="loadOrders()">↻ REFRESH NOW</button>
   <button class="logout" onclick="logout()">LOGOUT</button>
   <span id="connection">● CONNECTING...</span>
@@ -194,20 +193,12 @@ function escapeHTML(value) {
 function statusGroup(status) {
   const s = String(status || "").toLowerCase().trim().replace(/[-_]+/g," ");
 
-  // Cancelled
   if (/cancel|reject|void/.test(s)) return "cancelled";
-
-  // Ready for Pickup: Shipped means ready for customer collection
   if (/shipped|ready|pickup|pick up/.test(s)) return "ready";
-
-  // Completed
   if (/complete|delivered|closed/.test(s)) return "done";
-
-  // Processing
   if (/process|progress|preparing|repairing|working|assigned|delivery/.test(s))
     return "work";
 
-  // New / Pending
   return "new";
 }
 
@@ -262,36 +253,49 @@ function isToday(value) {
   return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0") === todayKey();
 }
 
-function playNotification() {
-  if (!soundEnabled) return;
+/* AUTOMATIC SOUND INITIALIZATION ATTEMPT */
+async function initializeSound() {
   try {
-    if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioContext.state === "suspended") audioContext.resume();
+    if (!audioContext) {
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    }
 
+    if (audioContext.state === "suspended") {
+      await audioContext.resume();
+    }
+
+    soundEnabled = audioContext.state === "running";
+    console.log("LITS sound state:", audioContext.state);
+  } catch(error) {
+    soundEnabled = false;
+    console.log("Browser did not allow automatic sound:",error);
+  }
+}
+
+function playNotification() {
+  if (!soundEnabled || !audioContext ||
+      audioContext.state !== "running") return;
+
+  try {
     const oscillator = audioContext.createOscillator();
     const gain = audioContext.createGain();
+
     oscillator.connect(gain);
     gain.connect(audioContext.destination);
+
     oscillator.type = "sine";
     oscillator.frequency.setValueAtTime(880,audioContext.currentTime);
     oscillator.frequency.setValueAtTime(1175,audioContext.currentTime+0.15);
+
     gain.gain.setValueAtTime(0.001,audioContext.currentTime);
     gain.gain.linearRampToValueAtTime(0.25,audioContext.currentTime+0.03);
     gain.gain.setValueAtTime(0.001,audioContext.currentTime+0.5);
+
     oscillator.start();
     oscillator.stop(audioContext.currentTime+0.55);
-  } catch(e) { console.log("Sound unavailable",e); }
-}
-
-async function enableSound() {
-  try {
-    audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    await audioContext.resume();
-    soundEnabled = true;
-    $("soundButton").textContent = "🔊 SOUND ENABLED";
-    $("soundButton").style.background = "#00d99a";
-    playNotification();
-  } catch(e) { alert("Please allow sound in your browser."); }
+  } catch(error) {
+    console.log("Notification sound error:",error);
+  }
 }
 
 function showLogin() { $("loginScreen").style.display = "flex"; }
@@ -308,6 +312,7 @@ async function login(password) {
       headers:{"Content-Type":"application/json"},
       body:JSON.stringify({password})
     });
+
     const data = await response.json();
 
     if (!response.ok || !data.token)
@@ -316,8 +321,10 @@ async function login(password) {
     token = data.token;
     sessionStorage.setItem(SESSION_KEY,token);
     hideLogin();
+
     knownOrderIds = new Set();
     firstLoad = true;
+
     await loadOrders();
   } catch(error) {
     $("error").textContent = error.message || "Unable to login.";
@@ -355,7 +362,7 @@ function orderCard(order) {
         Customer phone: ${escapeHTML(phone)}<br>
         ${items}<br>
         Amount: ${escapeHTML(total)}<br>
-        Updated: ${updated}<br>
+        Updated: ${escapeHTML(updated)}<br>
       </div>
       <span class="status-tag">${escapeHTML(status.toUpperCase())}</span>
     </div>`;
@@ -368,7 +375,9 @@ function renderOrders(orders) {
     groups[statusGroup(order.status)].push(order);
   });
 
-  const completedToday = groups.done.filter(order => isToday(order.updated_at));
+  const completedToday = groups.done.filter(order =>
+    isToday(order.updated_at)
+  );
 
   $("nNew").textContent = groups.new.length;
   $("nWork").textContent = groups.work.length;
@@ -395,6 +404,7 @@ function renderOrders(orders) {
 
 async function loadOrders() {
   if (!token || loading) return;
+
   loading = true;
   $("connection").textContent = "● UPDATING...";
 
@@ -409,24 +419,30 @@ async function loadOrders() {
       throw new Error("Session expired. Please login again.");
     }
 
-    if (!response.ok) throw new Error("Unable to load orders. HTTP "+response.status);
+    if (!response.ok)
+      throw new Error("Unable to load orders. HTTP "+response.status);
 
     const data = await response.json();
+
     if (!data.ok || !Array.isArray(data.orders))
       throw new Error("Unexpected order response.");
 
     const orders = data.orders;
-    const currentIds = new Set(orders.map(order => String(order.order_id)));
+    const currentIds = new Set(
+      orders.map(order => String(order.order_id))
+    );
 
     if (!firstLoad) {
       const newOrderArrived = orders.some(order =>
         !knownOrderIds.has(String(order.order_id))
       );
+
       if (newOrderArrived) playNotification();
     }
 
     knownOrderIds = currentIds;
     firstLoad = false;
+
     renderOrders(orders);
 
     $("connection").textContent =
@@ -442,9 +458,11 @@ async function loadOrders() {
 
 function updateClock() {
   const now = new Date();
+
   $("clock").textContent = now.toLocaleTimeString("en-IN", {
     hour:"2-digit",minute:"2-digit",second:"2-digit"
   });
+
   $("date").textContent = now.toLocaleDateString("en-IN", {
     weekday:"long",day:"2-digit",month:"short",year:"numeric"
   });
@@ -452,6 +470,9 @@ function updateClock() {
 
 updateClock();
 setInterval(updateClock,1000);
+
+/* Attempt sound activation when the dashboard starts */
+initializeSound();
 
 if (token) {
   hideLogin();
