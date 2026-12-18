@@ -5,11 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LITS Live Service Dashboard</title>
-
 <style>
 :root {
-  --navy:#061b3b;
-  --blue:#0755a5;
   --border:#3976b5;
   --cyan:#00e5ff;
   --yellow:#ffe45c;
@@ -18,207 +15,100 @@
   --white:#f3f8ff;
 }
 * {box-sizing:border-box}
-
 body {
-  margin:0;
-  padding:16px;
+  margin:0;padding:16px;
   background:linear-gradient(135deg,#04152e,#073b7c);
   color:var(--white);
   font-family:Arial,Helvetica,sans-serif;
   min-height:100vh;
 }
 header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin-bottom:16px;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;margin-bottom:16px;
 }
-.brand {
-  font-size:clamp(22px,3vw,36px);
-  font-weight:900;
-  letter-spacing:1px;
-}
+.brand {font-size:clamp(22px,3vw,36px);font-weight:900;letter-spacing:1px}
 .brand span {color:var(--yellow)}
-.subtitle {
-  font-size:11px;
-  letter-spacing:2px;
-  margin-top:5px;
-  color:#c8dcf4;
-}
-.live {
-  text-align:right;
-  font-size:12px;
-  color:var(--green);
-  font-weight:bold;
-}
+.subtitle {font-size:11px;letter-spacing:2px;margin-top:5px;color:#c8dcf4}
+.live {text-align:right;font-size:12px;color:var(--green);font-weight:bold}
 #clock {font-size:18px;color:white;margin-top:4px}
 #date {font-size:10px;color:#c5d9f1;margin-top:3px}
-
 .stats {
-  display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:10px;
-  margin:14px 0;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px;margin:14px 0;
 }
 .stat {
   background:linear-gradient(145deg,#104b91,#082c60);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:13px;
-  min-width:0;
+  border:1px solid var(--border);border-radius:12px;
+  padding:13px;min-width:0;
 }
-.stat label {
-  display:block;
-  font-size:10px;
-  font-weight:bold;
-  color:#d4e8ff;
-  letter-spacing:.5px;
-}
-.num {
-  font-size:clamp(23px,3vw,34px);
-  font-weight:900;
-  margin-top:7px;
-  color:var(--yellow);
-}
+.stat label {display:block;font-size:10px;font-weight:bold;color:#d4e8ff}
+.num {font-size:clamp(23px,3vw,34px);font-weight:900;margin-top:7px;color:var(--yellow)}
 #nWork {color:var(--cyan)}
 #nReady {color:var(--green)}
 #nDone {color:#dceaff}
 #nCancelled {color:var(--red)}
-
 .board {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:10px;
-  align-items:stretch;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;align-items:stretch;
 }
 .column {
-  min-width:0;
-  min-height:220px;
+  min-width:0;min-height:220px;
   background:rgba(5,31,70,.75);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:10px;
+  border:1px solid var(--border);border-radius:12px;padding:10px;
 }
-.column h3 {
-  margin:0 0 10px;
-  font-size:12px;
-  letter-spacing:.5px;
-}
+.column h3 {margin:0 0 10px;font-size:12px;letter-spacing:.5px}
 .new h3 {color:var(--yellow)}
 .work h3 {color:var(--cyan)}
 .ready h3 {color:var(--green)}
 .done h3 {color:#dceaff}
-
 .order-card {
   background:linear-gradient(145deg,#104783,#082c5d);
-  border:1px solid #3979b9;
-  border-left:4px solid var(--cyan);
-  border-radius:9px;
-  padding:10px;
-  margin-bottom:9px;
-  overflow-wrap:anywhere;
+  border:1px solid #3979b9;border-left:4px solid var(--cyan);
+  border-radius:9px;padding:10px;margin-bottom:9px;overflow-wrap:anywhere;
 }
-.order-title {
-  font-size:12px;
-  font-weight:900;
-  margin-bottom:5px;
-  color:white;
-}
-.order-info {
-  font-size:10px;
-  line-height:1.6;
-  color:#d7eaff;
-}
+.order-title {font-size:12px;font-weight:900;margin-bottom:5px;color:white}
+.order-info {font-size:10px;line-height:1.6;color:#d7eaff}
 .status-tag {
-  display:inline-block;
-  margin-top:6px;
-  padding:3px 8px;
-  border-radius:20px;
-  background:#0878a8;
-  color:white;
-  font-size:9px;
-  font-weight:bold;
+  display:inline-block;margin-top:6px;padding:3px 8px;
+  border-radius:20px;background:#0878a8;color:white;
+  font-size:9px;font-weight:bold;
 }
-.empty {
-  font-size:10px;
-  color:#b9d0eb;
-  padding:8px 2px;
-}
+.empty {font-size:10px;color:#b9d0eb;padding:8px 2px}
 .footer {
-  margin-top:12px;
-  background:#0a3974;
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:9px;
-  text-align:right;
-  font-size:10px;
-  font-weight:bold;
-  color:var(--yellow);
+  margin-top:12px;background:#0a3974;border:1px solid var(--border);
+  border-radius:9px;padding:9px;text-align:right;
+  font-size:10px;font-weight:bold;color:var(--yellow);
 }
-.controls {
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:7px;
-  margin-top:9px;
-}
+.controls {display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:9px}
 button {
-  border:0;
-  border-radius:7px;
-  padding:9px 13px;
-  font-weight:bold;
-  font-size:10px;
-  cursor:pointer;
-  color:#06254a;
-  background:#13c8ed;
+  border:0;border-radius:7px;padding:9px 13px;
+  font-weight:bold;font-size:10px;cursor:pointer;
+  color:#06254a;background:#13c8ed;
 }
 button.secondary {background:#5798dc;color:white}
 button.logout {background:#d64c5c;color:white}
 #connection {font-size:10px;color:var(--green)}
-.note {
-  text-align:center;
-  font-size:9px;
-  color:#c1d8f1;
-  margin-top:9px;
-}
-
-/* LOGIN */
+.note {text-align:center;font-size:9px;color:#c1d8f1;margin-top:9px}
 #loginScreen {
-  position:fixed;
-  inset:0;
-  z-index:10;
+  position:fixed;inset:0;z-index:10;
   background:linear-gradient(135deg,#04152e,#0755a5);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:20px;
+  display:flex;justify-content:center;align-items:center;padding:20px;
 }
 .login-box {
-  width:min(360px,100%);
-  background:#082b5c;
-  border:1px solid #4384c2;
-  border-radius:15px;
-  padding:28px;
-  text-align:center;
-  box-shadow:0 15px 45px #0008;
+  width:min(360px,100%);background:#082b5c;
+  border:1px solid #4384c2;border-radius:15px;
+  padding:28px;text-align:center;box-shadow:0 15px 45px #0008;
 }
 .login-box h2 {margin:0 0 8px;font-size:23px}
 .login-box h2 span {color:var(--yellow)}
 .login-box p {font-size:12px;color:#c6dcf5}
 .login-box input {
-  width:100%;
-  padding:13px;
-  margin:15px 0 10px;
-  border-radius:7px;
-  border:1px solid #5488bd;
-  background:#041d40;
-  color:white;
-  font-size:15px;
+  width:100%;padding:13px;margin:15px 0 10px;
+  border-radius:7px;border:1px solid #5488bd;
+  background:#041d40;color:white;font-size:15px;
 }
 .login-box button {width:100%;padding:13px;font-size:13px}
 #error {color:#ff8b94;font-size:11px;margin-top:10px}
-
 @media(max-width:900px) {
   .stats {grid-template-columns:repeat(3,minmax(0,1fr))}
   .board {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -231,7 +121,6 @@ button.logout {background:#d64c5c;color:white}
 }
 </style>
 </head>
-
 <body>
 
 <div id="loginScreen">
@@ -239,8 +128,7 @@ button.logout {background:#d64c5c;color:white}
     <h2>LAVANYA IT <span>SOLUTIONS</span></h2>
     <p>LIVE SERVICE DASHBOARD</p>
     <form id="loginForm">
-      <input id="password" type="password"
-        placeholder="Enter dashboard password" required>
+      <input id="password" type="password" placeholder="Enter dashboard password" required>
       <button type="submit" id="loginButton">LOGIN</button>
     </form>
     <div id="error"></div>
@@ -260,64 +148,28 @@ button.logout {background:#d64c5c;color:white}
 </header>
 
 <section class="stats">
-  <div class="stat">
-    <label>NEW / PENDING</label>
-    <div class="num" id="nNew">0</div>
-  </div>
-  <div class="stat">
-    <label>PROCESSING</label>
-    <div class="num" id="nWork">0</div>
-  </div>
-  <div class="stat">
-    <label>READY FOR PICKUP</label>
-    <div class="num" id="nReady">0</div>
-  </div>
-  <div class="stat">
-    <label>COMPLETED TODAY</label>
-    <div class="num" id="nDone">0</div>
-  </div>
-  <div class="stat">
-    <label>CANCELLED</label>
-    <div class="num" id="nCancelled">0</div>
-  </div>
+  <div class="stat"><label>NEW / PENDING</label><div class="num" id="nNew">0</div></div>
+  <div class="stat"><label>PROCESSING</label><div class="num" id="nWork">0</div></div>
+  <div class="stat"><label>READY FOR PICKUP</label><div class="num" id="nReady">0</div></div>
+  <div class="stat"><label>COMPLETED TODAY</label><div class="num" id="nDone">0</div></div>
+  <div class="stat"><label>CANCELLED</label><div class="num" id="nCancelled">0</div></div>
 </section>
 
 <section class="board">
-  <div class="column new">
-    <h3>● NEW / PENDING</h3>
-    <div id="newOrders"></div>
-  </div>
-
-  <div class="column work">
-    <h3>● PROCESSING</h3>
-    <div id="workOrders"></div>
-  </div>
-
-  <div class="column ready">
-    <h3>● READY FOR PICKUP</h3>
-    <div id="readyOrders"></div>
-  </div>
-
-  <div class="column done">
-    <h3>● COMPLETED TODAY</h3>
-    <div id="doneOrders"></div>
-  </div>
+  <div class="column new"><h3>● NEW / PENDING</h3><div id="newOrders"></div></div>
+  <div class="column work"><h3>● PROCESSING</h3><div id="workOrders"></div></div>
+  <div class="column ready"><h3>● READY FOR PICKUP</h3><div id="readyOrders"></div></div>
+  <div class="column done"><h3>● COMPLETED TODAY</h3><div id="doneOrders"></div></div>
 </section>
 
-<div class="footer">
-  ★ LAVANYA IT SOLUTIONS · LAPTOPS · DESKTOPS · PRINTERS · CCTV
-</div>
-
+<div class="footer">★ LAVANYA IT SOLUTIONS · LAPTOPS · DESKTOPS · PRINTERS · CCTV</div>
 <div class="controls">
   <button id="soundButton" onclick="enableSound()">🔊 ENABLE SOUND</button>
   <button class="secondary" onclick="loadOrders()">↻ REFRESH NOW</button>
   <button class="logout" onclick="logout()">LOGOUT</button>
   <span id="connection">● CONNECTING...</span>
 </div>
-
-<div class="note">
-  LITS LIVE SERVICE DASHBOARD · AUTOMATIC REFRESH EVERY 10 SECONDS
-</div>
+<div class="note">LITS LIVE SERVICE DASHBOARD · AUTOMATIC REFRESH EVERY 10 SECONDS</div>
 
 <script>
 const API = "https://lits-zepio-api.luckkymanoj.workers.dev";
@@ -334,76 +186,53 @@ const $ = id => document.getElementById(id);
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[char]);
 }
 
-/* UPDATED ZEPiO STATUS MAPPING */
+/* ZEPiO STATUS MAPPING */
 function statusGroup(status) {
-  const s = String(status || "")
-    .toLowerCase()
-    .trim()
-    .replace(/[-_]+/g," ");
+  const s = String(status || "").toLowerCase().trim().replace(/[-_]+/g," ");
 
-  // Cancelled orders
-  if (/cancel|reject|void/.test(s))
-    return "cancelled";
+  // Cancelled
+  if (/cancel|reject|void/.test(s)) return "cancelled";
 
-  // Ready for pickup
-  if (/ready|pickup|pick up/.test(s))
-    return "ready";
+  // Ready for Pickup: Shipped means ready for customer collection
+  if (/shipped|ready|pickup|pick up/.test(s)) return "ready";
 
-  // Completed orders
-  if (/complete|delivered|closed/.test(s))
-    return "done";
+  // Completed
+  if (/complete|delivered|closed/.test(s)) return "done";
 
-  // Processing and delivery statuses
-  if (
-    /process|progress|preparing|repairing|working|assigned|shipped|delivery/.test(s)
-  ) return "work";
+  // Processing
+  if (/process|progress|preparing|repairing|working|assigned|delivery/.test(s))
+    return "work";
 
-  // All other statuses remain pending
+  // New / Pending
   return "new";
 }
 
 function formatItems(items) {
   if (!items) return "Service / Items: Not available";
-
   let data = items;
 
   if (typeof data === "string") {
-    try {
-      data = JSON.parse(data);
-    } catch {
-      return "Service / Items: " + escapeHTML(data);
-    }
+    try { data = JSON.parse(data); }
+    catch { return "Service / Items: " + escapeHTML(data); }
   }
 
   if (Array.isArray(data)) {
     if (!data.length) return "Service / Items: Not available";
-
     return "Service / Items: " + data.map(item => {
       if (typeof item === "string") return escapeHTML(item);
-
-      const name = item.name || item.title ||
-        item.product_name || item.service_name ||
-        item.item_name || "Item";
-
+      const name = item.name || item.title || item.product_name ||
+        item.service_name || item.item_name || "Item";
       const quantity = item.quantity || item.qty || "";
-
-      return escapeHTML(name) +
-        (quantity ? " × " + escapeHTML(quantity) : "");
+      return escapeHTML(name) + (quantity ? " × " + escapeHTML(quantity) : "");
     }).join(", ");
   }
 
   if (typeof data === "object") {
-    const name = data.name || data.title ||
-      data.product_name || data.service_name;
-
+    const name = data.name || data.title || data.product_name || data.service_name;
     if (name) return "Service / Items: " + escapeHTML(name);
     return "Service / Items: " + escapeHTML(JSON.stringify(data));
   }
@@ -413,92 +242,60 @@ function formatItems(items) {
 
 function formatDate(value) {
   if (!value) return "Not available";
-
   const date = new Date(value);
   if (isNaN(date.getTime())) return escapeHTML(value);
-
   return date.toLocaleString("en-IN", {
-    day:"2-digit",
-    month:"2-digit",
-    year:"numeric",
-    hour:"2-digit",
-    minute:"2-digit"
+    day:"2-digit",month:"2-digit",year:"numeric",
+    hour:"2-digit",minute:"2-digit"
   });
 }
 
 function todayKey() {
   const d = new Date();
-  return d.getFullYear() + "-" +
-    String(d.getMonth()+1).padStart(2,"0") + "-" +
-    String(d.getDate()).padStart(2,"0");
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 }
 
 function isToday(value) {
   if (!value) return false;
   const d = new Date(value);
   if (isNaN(d.getTime())) return false;
-
-  return d.getFullYear() + "-" +
-    String(d.getMonth()+1).padStart(2,"0") + "-" +
-    String(d.getDate()).padStart(2,"0") === todayKey();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0") === todayKey();
 }
 
 function playNotification() {
   if (!soundEnabled) return;
-
   try {
-    if (!audioContext) {
-      audioContext = new (window.AudioContext ||
-        window.webkitAudioContext)();
-    }
-
-    if (audioContext.state === "suspended") {
-      audioContext.resume();
-    }
+    if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioContext.state === "suspended") audioContext.resume();
 
     const oscillator = audioContext.createOscillator();
     const gain = audioContext.createGain();
-
     oscillator.connect(gain);
     gain.connect(audioContext.destination);
-
     oscillator.type = "sine";
     oscillator.frequency.setValueAtTime(880,audioContext.currentTime);
     oscillator.frequency.setValueAtTime(1175,audioContext.currentTime+0.15);
-
     gain.gain.setValueAtTime(0.001,audioContext.currentTime);
     gain.gain.linearRampToValueAtTime(0.25,audioContext.currentTime+0.03);
     gain.gain.setValueAtTime(0.001,audioContext.currentTime+0.5);
-
     oscillator.start();
     oscillator.stop(audioContext.currentTime+0.55);
-  } catch(e) {
-    console.log("Sound unavailable",e);
-  }
+  } catch(e) { console.log("Sound unavailable",e); }
 }
 
 async function enableSound() {
   try {
-    audioContext = new (window.AudioContext ||
-      window.webkitAudioContext)();
-
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
     await audioContext.resume();
     soundEnabled = true;
     $("soundButton").textContent = "🔊 SOUND ENABLED";
     $("soundButton").style.background = "#00d99a";
     playNotification();
-  } catch(e) {
-    alert("Please allow sound in your browser.");
-  }
+  } catch(e) { alert("Please allow sound in your browser."); }
 }
 
-function showLogin() {
-  $("loginScreen").style.display = "flex";
-}
-
-function hideLogin() {
-  $("loginScreen").style.display = "none";
-}
+function showLogin() { $("loginScreen").style.display = "flex"; }
+function hideLogin() { $("loginScreen").style.display = "none"; }
 
 async function login(password) {
   $("error").textContent = "";
@@ -511,21 +308,17 @@ async function login(password) {
       headers:{"Content-Type":"application/json"},
       body:JSON.stringify({password})
     });
-
     const data = await response.json();
 
-    if (!response.ok || !data.token) {
+    if (!response.ok || !data.token)
       throw new Error(data.error || "Login failed. Check password.");
-    }
 
     token = data.token;
     sessionStorage.setItem(SESSION_KEY,token);
-
     hideLogin();
     knownOrderIds = new Set();
     firstLoad = true;
     await loadOrders();
-
   } catch(error) {
     $("error").textContent = error.message || "Unable to login.";
   } finally {
@@ -557,9 +350,7 @@ function orderCard(order) {
 
   return `
     <div class="order-card">
-      <div class="order-title">
-        ${escapeHTML(orderNo)} · ${escapeHTML(customer)}
-      </div>
+      <div class="order-title">${escapeHTML(orderNo)} · ${escapeHTML(customer)}</div>
       <div class="order-info">
         Customer phone: ${escapeHTML(phone)}<br>
         ${items}<br>
@@ -567,27 +358,17 @@ function orderCard(order) {
         Updated: ${updated}<br>
       </div>
       <span class="status-tag">${escapeHTML(status.toUpperCase())}</span>
-    </div>
-  `;
+    </div>`;
 }
 
 function renderOrders(orders) {
-  const groups = {
-    new:[],
-    work:[],
-    ready:[],
-    done:[],
-    cancelled:[]
-  };
+  const groups = {new:[],work:[],ready:[],done:[],cancelled:[]};
 
   orders.forEach(order => {
-    const group = statusGroup(order.status);
-    groups[group].push(order);
+    groups[statusGroup(order.status)].push(order);
   });
 
-  const completedToday = groups.done.filter(order =>
-    isToday(order.updated_at)
-  );
+  const completedToday = groups.done.filter(order => isToday(order.updated_at));
 
   $("nNew").textContent = groups.new.length;
   $("nWork").textContent = groups.work.length;
@@ -614,16 +395,13 @@ function renderOrders(orders) {
 
 async function loadOrders() {
   if (!token || loading) return;
-
   loading = true;
   $("connection").textContent = "● UPDATING...";
 
   try {
     const response = await fetch(API+"/orders", {
       method:"GET",
-      headers:{
-        "Authorization":"Bearer "+token
-      }
+      headers:{"Authorization":"Bearer "+token}
     });
 
     if (response.status === 401) {
@@ -631,38 +409,28 @@ async function loadOrders() {
       throw new Error("Session expired. Please login again.");
     }
 
-    if (!response.ok) {
-      throw new Error("Unable to load orders. HTTP "+response.status);
-    }
+    if (!response.ok) throw new Error("Unable to load orders. HTTP "+response.status);
 
     const data = await response.json();
-
-    if (!data.ok || !Array.isArray(data.orders)) {
+    if (!data.ok || !Array.isArray(data.orders))
       throw new Error("Unexpected order response.");
-    }
 
     const orders = data.orders;
-
-    const currentIds = new Set(
-      orders.map(order => String(order.order_id))
-    );
+    const currentIds = new Set(orders.map(order => String(order.order_id)));
 
     if (!firstLoad) {
       const newOrderArrived = orders.some(order =>
         !knownOrderIds.has(String(order.order_id))
       );
-
       if (newOrderArrived) playNotification();
     }
 
     knownOrderIds = currentIds;
     firstLoad = false;
-
     renderOrders(orders);
 
     $("connection").textContent =
-      "● LIVE · LAST UPDATED "+
-      new Date().toLocaleTimeString("en-IN");
+      "● LIVE · LAST UPDATED "+new Date().toLocaleTimeString("en-IN");
 
   } catch(error) {
     console.error(error);
@@ -674,18 +442,11 @@ async function loadOrders() {
 
 function updateClock() {
   const now = new Date();
-
   $("clock").textContent = now.toLocaleTimeString("en-IN", {
-    hour:"2-digit",
-    minute:"2-digit",
-    second:"2-digit"
+    hour:"2-digit",minute:"2-digit",second:"2-digit"
   });
-
   $("date").textContent = now.toLocaleDateString("en-IN", {
-    weekday:"long",
-    day:"2-digit",
-    month:"short",
-    year:"numeric"
+    weekday:"long",day:"2-digit",month:"short",year:"numeric"
   });
 }
 
@@ -703,6 +464,5 @@ setInterval(() => {
   if (token) loadOrders();
 },10000);
 </script>
-
 </body>
 </html>
