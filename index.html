@@ -1,174 +1,299 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LITS Live Service Dashboard</title>
 
 <style>
-:root{
-  --bg:#07111f;
-  --panel:#101f33;
-  --blue:#19a7ff;
-  --yellow:#ffd34d;
-  --muted:#9fb0c5;
-  --green:#37d49a;
-  --red:#ff6b72;
+:root {
+  --navy:#061b3b;
+  --blue:#0755a5;
+  --panel:#0b3670;
+  --border:#3976b5;
+  --cyan:#00e5ff;
+  --yellow:#ffe45c;
+  --green:#00e6a0;
+  --red:#ff6975;
+  --white:#f3f8ff;
 }
-*{box-sizing:border-box}
-body{
+
+* { box-sizing:border-box; }
+
+body {
   margin:0;
-  background:radial-gradient(circle at 50% -20%,#163b61 0,#07111f 55%);
-  color:#f5f8ff;
+  padding:16px;
+  background:linear-gradient(135deg,#04152e,#073b7c);
+  color:var(--white);
   font-family:Arial,Helvetica,sans-serif;
   min-height:100vh;
-  padding:18px;
 }
-button,input{font:inherit}
-button{
-  background:var(--blue);
-  color:#00101d;
-  border:0;
-  border-radius:9px;
-  padding:12px 17px;
-  font-weight:bold;
-  cursor:pointer;
-}
-button.secondary{background:#263b55;color:white}
-.top{
+
+header {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  border-bottom:1px solid #29415e;
-  padding-bottom:15px;
-  gap:15px;
+  gap:12px;
+  margin-bottom:16px;
 }
-.brand{font-size:clamp(22px,3vw,38px);font-weight:900;letter-spacing:2px}
-.brand span{color:var(--yellow)}
-.sub{color:var(--muted);font-size:12px;margin-top:5px;letter-spacing:2px}
-.live{color:var(--green);font-weight:bold;letter-spacing:2px}
-.clock{text-align:right;font-size:clamp(16px,2vw,23px);font-weight:bold}
-.clock small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
-@keyframes pulse{50%{opacity:.35}}
-.live{animation:pulse 1.3s infinite}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:17px 0}
-.stat,.panel{
-  background:linear-gradient(145deg,#132944,#0d1a2c);
-  border:1px solid #29415e;
-  border-radius:14px;
-  padding:15px;
-  box-shadow:0 8px 28px #0005;
+
+.brand {
+  font-size:clamp(22px,3vw,36px);
+  font-weight:900;
+  letter-spacing:1px;
 }
-.stat label{color:var(--muted);font-size:12px}
-.num{font-size:clamp(28px,4vw,44px);font-weight:900;margin-top:7px}
-.new{color:var(--yellow)}
-.work{color:var(--blue)}
-.ready{color:var(--green)}
-.done{color:#c3a5ff}
-.columns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.panel{min-width:0;min-height:180px}
-.panel h2{font-size:15px;margin:0 0 12px;letter-spacing:1px}
-.order{
-  background:#091625;
-  border:1px solid #29415e;
-  border-left:4px solid var(--blue);
-  border-radius:9px;
-  padding:11px;
-  margin:9px 0;
-  overflow-wrap:anywhere;
-  animation:enter .4s ease both;
+
+.brand span { color:var(--yellow); }
+
+.subtitle {
+  font-size:11px;
+  letter-spacing:2px;
+  margin-top:5px;
+  color:#c8dcf4;
 }
-.order strong{font-size:14px}
-.order small{display:block;color:var(--muted);margin-top:6px;line-height:1.55;font-size:12px}
-.order .phone{color:#8fd7ff}
-.pill{
-  display:inline-block;
+
+.live {
+  text-align:right;
+  font-size:12px;
+  color:var(--green);
+  font-weight:bold;
+}
+
+#clock {
+  font-size:18px;
+  color:white;
+  margin-top:4px;
+}
+
+#date {
+  font-size:10px;
+  color:#c5d9f1;
+  margin-top:3px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px;
+  margin:14px 0;
+}
+
+.stat {
+  background:linear-gradient(145deg,#104b91,#082c60);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:13px;
+  min-width:0;
+}
+
+.stat label {
+  display:block;
   font-size:10px;
   font-weight:bold;
-  padding:5px 8px;
-  border-radius:20px;
-  background:#153b58;
-  color:#7fd0ff;
-  margin-top:8px;
+  color:#d4e8ff;
+  letter-spacing:.5px;
 }
-@keyframes enter{
-  from{opacity:0;transform:translateY(10px)}
-  to{opacity:1;transform:none}
-}
-.ticker{
-  margin-top:15px;
-  padding:12px;
-  background:#0b1d30;
-  border:1px solid #29415e;
-  border-radius:10px;
-  overflow:hidden;
-  white-space:nowrap;
+
+.num {
+  font-size:clamp(23px,3vw,34px);
+  font-weight:900;
+  margin-top:7px;
   color:var(--yellow);
-  font-weight:bold;
 }
-.ticker span{display:inline-block;animation:scroll 22s linear infinite}
-@keyframes scroll{
-  from{transform:translateX(100vw)}
-  to{transform:translateX(-100%)}
+
+#nWork { color:var(--cyan); }
+#nReady { color:var(--green); }
+#nDone { color:#dceaff; }
+#nCancelled { color:var(--red); }
+
+.board {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  align-items:stretch;
 }
-.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px;align-items:center}
-#notice{
-  position:fixed;
-  right:20px;
-  top:20px;
-  background:#123c35;
-  border:1px solid var(--green);
-  padding:15px 18px;
+
+.column {
+  min-width:0;
+  min-height:220px;
+  background:rgba(5,31,70,.75);
+  border:1px solid var(--border);
   border-radius:12px;
-  display:none;
-  box-shadow:0 8px 30px #0009;
-  font-weight:bold;
-  z-index:10;
+  padding:10px;
 }
-#loginScreen{
-  position:fixed;
-  inset:0;
-  z-index:20;
+
+.column h3 {
+  margin:0 0 10px;
+  font-size:12px;
+  letter-spacing:.5px;
+}
+
+.new h3 { color:var(--yellow); }
+.work h3 { color:var(--cyan); }
+.ready h3 { color:var(--green); }
+.done h3 { color:#dceaff; }
+
+.order-card {
+  background:linear-gradient(145deg,#104783,#082c5d);
+  border:1px solid #3979b9;
+  border-left:4px solid var(--cyan);
+  border-radius:9px;
+  padding:10px;
+  margin-bottom:9px;
+  overflow-wrap:anywhere;
+}
+
+.order-title {
+  font-size:12px;
+  font-weight:900;
+  margin-bottom:5px;
+  color:white;
+}
+
+.order-info {
+  font-size:10px;
+  line-height:1.6;
+  color:#d7eaff;
+}
+
+.status-tag {
+  display:inline-block;
+  margin-top:6px;
+  padding:3px 8px;
+  border-radius:20px;
+  background:#0878a8;
+  color:white;
+  font-size:9px;
+  font-weight:bold;
+}
+
+.empty {
+  font-size:10px;
+  color:#b9d0eb;
+  padding:8px 2px;
+}
+
+.footer {
+  margin-top:12px;
+  background:#0a3974;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:9px;
+  text-align:right;
+  font-size:10px;
+  font-weight:bold;
+  color:var(--yellow);
+}
+
+.controls {
   display:flex;
   align-items:center;
-  justify-content:center;
-  padding:20px;
-  background:radial-gradient(circle at 50% 20%,#163b61,#07111f 70%);
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:9px;
 }
-.loginBox{
-  width:min(420px,100%);
-  background:#101f33;
-  border:1px solid #29415e;
-  border-radius:18px;
-  padding:30px;
-  box-shadow:0 15px 50px #0009;
+
+button {
+  border:0;
+  border-radius:7px;
+  padding:9px 13px;
+  font-weight:bold;
+  font-size:10px;
+  cursor:pointer;
+  color:#06254a;
+  background:#13c8ed;
 }
-.loginBox h1{margin:0 0 8px;font-size:25px}
-.loginBox p{color:var(--muted);font-size:13px;line-height:1.6}
-.loginBox input{
-  width:100%;
-  padding:14px;
-  margin:12px 0;
-  border:1px solid #35516f;
-  border-radius:9px;
-  background:#071625;
+
+button.secondary {
+  background:#5798dc;
   color:white;
-  outline:none;
 }
-.loginBox button{width:100%}
-#loginError{color:#ff8b92;min-height:20px;font-size:13px}
-#loading{color:var(--muted);font-size:13px}
-.empty{color:var(--muted);font-size:13px;padding:12px 0}
-footer{text-align:center;color:#71869f;font-size:11px;margin-top:15px}
-@media(max-width:1100px){
-  .columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+button.logout {
+  background:#d64c5c;
+  color:white;
 }
-@media(max-width:650px){
-  body{padding:12px}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .columns{grid-template-columns:1fr}
-  .top{align-items:flex-start}
+
+#connection {
+  font-size:10px;
+  color:var(--green);
+}
+
+.note {
+  text-align:center;
+  font-size:9px;
+  color:#c1d8f1;
+  margin-top:9px;
+}
+
+/* Login screen */
+#loginScreen {
+  position:fixed;
+  inset:0;
+  z-index:10;
+  background:linear-gradient(135deg,#04152e,#0755a5);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.login-box {
+  width:min(360px,100%);
+  background:#082b5c;
+  border:1px solid #4384c2;
+  border-radius:15px;
+  padding:28px;
+  text-align:center;
+  box-shadow:0 15px 45px #0008;
+}
+
+.login-box h2 {
+  margin:0 0 8px;
+  font-size:23px;
+}
+
+.login-box h2 span { color:var(--yellow); }
+
+.login-box p {
+  font-size:12px;
+  color:#c6dcf5;
+}
+
+.login-box input {
+  width:100%;
+  padding:13px;
+  margin:15px 0 10px;
+  border-radius:7px;
+  border:1px solid #5488bd;
+  background:#041d40;
+  color:white;
+  font-size:15px;
+}
+
+.login-box button {
+  width:100%;
+  padding:13px;
+  font-size:13px;
+}
+
+#error {
+  color:#ff8b94;
+  font-size:11px;
+  margin-top:10px;
+}
+
+@media(max-width:900px) {
+  .stats { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .board { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+@media(max-width:520px) {
+  body { padding:9px; }
+  header { align-items:flex-start; }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .board { grid-template-columns:1fr; }
 }
 </style>
 </head>
@@ -176,353 +301,459 @@ footer{text-align:center;color:#71869f;font-size:11px;margin-top:15px}
 <body>
 
 <div id="loginScreen">
-  <div class="loginBox">
-    <div class="brand">LAVANYA <span>IT SOLUTIONS</span></div>
-    <p>SERVICE OPERATIONS • PRIVATE TV DASHBOARD</p>
-    <h1>Dashboard Login</h1>
-    <p>Enter your LITS dashboard password to access live service orders.</p>
-    <input id="password" type="password" placeholder="Enter dashboard password">
-    <button id="loginButton" onclick="login()">LOGIN TO DASHBOARD</button>
-    <div id="loginError"></div>
+  <div class="login-box">
+    <h2>LAVANYA IT <span>SOLUTIONS</span></h2>
+    <p>LIVE SERVICE DASHBOARD</p>
+    <form id="loginForm">
+      <input id="password" type="password"
+        placeholder="Enter dashboard password" required>
+      <button type="submit" id="loginButton">LOGIN</button>
+    </form>
+    <div id="error"></div>
   </div>
 </div>
 
-<div id="notice">🔔 NEW ORDER RECEIVED!</div>
-
-<header class="top">
+<header>
   <div>
-    <div class="brand">LAVANYA <span>IT SOLUTIONS</span></div>
-    <div class="sub">LIVE SERVICE OPERATIONS • LITS.HYD</div>
+    <div class="brand">LAVANYA IT <span>SOLUTIONS</span></div>
+    <div class="subtitle">LIVE SERVICE OPERATIONS · LITS.HYD</div>
   </div>
-  <div>
-    <div class="live">● LIVE CONNECTED</div>
-    <div class="clock" id="clock">--:--:--<small id="date"></small></div>
+  <div class="live">
+    ● LIVE CONNECTED
+    <div id="clock">--:--:--</div>
+    <div id="date"></div>
   </div>
 </header>
 
 <section class="stats">
   <div class="stat">
     <label>NEW / PENDING</label>
-    <div class="num new" id="nNew">0</div>
+    <div class="num" id="nNew">0</div>
   </div>
   <div class="stat">
     <label>PROCESSING</label>
-    <div class="num work" id="nWork">0</div>
+    <div class="num" id="nWork">0</div>
   </div>
   <div class="stat">
     <label>READY FOR PICKUP</label>
-    <div class="num ready" id="nReady">0</div>
+    <div class="num" id="nReady">0</div>
   </div>
   <div class="stat">
     <label>COMPLETED TODAY</label>
-    <div class="num done" id="nDone">0</div>
+    <div class="num" id="nDone">0</div>
+  </div>
+  <div class="stat">
+    <label>CANCELLED</label>
+    <div class="num" id="nCancelled">0</div>
   </div>
 </section>
 
-<section class="columns">
-  <div class="panel">
-    <h2 class="new">● NEW / PENDING</h2>
-    <div id="newList"><div class="empty">Waiting for orders...</div></div>
+<section class="board">
+  <div class="column new">
+    <h3>● NEW / PENDING</h3>
+    <div id="newOrders"></div>
   </div>
-  <div class="panel">
-    <h2 class="work">● PROCESSING</h2>
-    <div id="workList"><div class="empty">No processing orders</div></div>
+
+  <div class="column work">
+    <h3>● PROCESSING</h3>
+    <div id="workOrders"></div>
   </div>
-  <div class="panel">
-    <h2 class="ready">● READY FOR PICKUP</h2>
-    <div id="readyList"><div class="empty">No ready orders</div></div>
+
+  <div class="column ready">
+    <h3>● READY FOR PICKUP</h3>
+    <div id="readyOrders"></div>
   </div>
-  <div class="panel">
-    <h2 class="done">● COMPLETED TODAY</h2>
-    <div id="doneList"><div class="empty">No completed orders</div></div>
+
+  <div class="column done">
+    <h3>● COMPLETED TODAY</h3>
+    <div id="doneOrders"></div>
   </div>
 </section>
 
-<div class="ticker">
-  <span>★ LAVANYA IT SOLUTIONS • LAPTOPS • DESKTOPS • PRINTERS • CCTV • LIVE SERVICE TRACKING • WELCOME TO LITS ★</span>
+<div class="footer">
+  ★ LAVANYA IT SOLUTIONS · LAPTOPS · DESKTOPS · PRINTERS · CCTV
 </div>
 
 <div class="controls">
-  <button onclick="enableSound()">🔊 ENABLE SOUND</button>
+  <button id="soundButton" onclick="enableSound()">🔊 ENABLE SOUND</button>
   <button class="secondary" onclick="loadOrders()">↻ REFRESH NOW</button>
-  <button class="secondary" onclick="logout()">LOGOUT</button>
-  <span id="connection" style="color:#37d49a;font-size:12px">CONNECTING...</span>
+  <button class="logout" onclick="logout()">LOGOUT</button>
+  <span id="connection">● CONNECTING...</span>
 </div>
 
-<footer>
-  LITS LIVE SERVICE DASHBOARD • AUTOMATIC REFRESH EVERY 10 SECONDS
-</footer>
+<div class="note">
+  LITS LIVE SERVICE DASHBOARD · AUTOMATIC REFRESH EVERY 10 SECONDS
+</div>
 
 <script>
 const API = "https://lits-zepio-api.luckkymanoj.workers.dev";
-const REFRESH_MS = 10000;
+const SESSION_KEY = "lits_session";
 
-let sessionToken = sessionStorage.getItem("lits_session") || "";
-let audioCtx = null;
-let previousOrderIds = new Set();
+let token = sessionStorage.getItem(SESSION_KEY);
+let knownOrderIds = new Set();
 let firstLoad = true;
-let loadingOrders = false;
+let soundEnabled = false;
+let audioContext = null;
+let loading = false;
 
-function tick(){
-  const d = new Date();
-  document.getElementById("clock").innerHTML =
-    d.toLocaleTimeString() +
-    "<small>" +
-    d.toLocaleDateString(undefined,{
-      weekday:"long",day:"numeric",month:"short",year:"numeric"
-    }) +
-    "</small>";
-}
-tick();
-setInterval(tick,1000);
+const $ = id => document.getElementById(id);
 
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[c]);
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
 }
 
-function showNotice(message){
-  const el = document.getElementById("notice");
-  el.textContent = "🔔 " + message;
-  el.style.display = "block";
-  clearTimeout(showNotice.timer);
-  showNotice.timer = setTimeout(()=>el.style.display="none",4000);
+function statusGroup(status) {
+  const s = String(status || "").toLowerCase();
+
+  // Check cancellation FIRST so cancelled orders never enter active columns.
+  if (/cancel|reject|void/.test(s)) return "cancelled";
+  if (/ready|pickup|pick up/.test(s)) return "ready";
+  if (/complete|delivered|closed/.test(s)) return "done";
+  if (/process|progress|repairing|working|assigned/.test(s)) return "work";
+
+  return "new";
 }
 
-function tone(){
-  if(!audioCtx) return;
-  try{
-    if(audioCtx.state==="suspended") audioCtx.resume();
-    const osc=audioCtx.createOscillator();
-    const gain=audioCtx.createGain();
-    osc.type="sine";
-    osc.frequency.value=880;
-    gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.075,audioCtx.currentTime+.035);
-    gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.48);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime+.5);
-  }catch(e){console.error(e);}
-}
+function formatItems(items) {
+  if (!items) return "Service / Items: Not available";
 
-function enableSound(){
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC){showNotice("Audio not supported");return;}
-  try{
-    if(!audioCtx) audioCtx=new AC();
-    audioCtx.resume().then(()=>{
-      tone();
-      showNotice("Sound enabled");
-    });
-  }catch(e){showNotice("Sound could not start");}
-}
+  let data = items;
 
-async function login(){
-  const password=document.getElementById("password").value;
-  const error=document.getElementById("loginError");
-  const button=document.getElementById("loginButton");
-
-  if(!password){
-    error.textContent="Please enter your password.";
-    return;
+  if (typeof data === "string") {
+    try {
+      data = JSON.parse(data);
+    } catch {
+      return "Service / Items: " + escapeHTML(data);
+    }
   }
 
-  button.disabled=true;
-  button.textContent="CHECKING...";
-  error.textContent="";
+  if (Array.isArray(data)) {
+    if (!data.length) return "Service / Items: Not available";
 
-  try{
-    const response=await fetch(API+"/dashboard-login",{
+    return "Service / Items: " + data.map(item => {
+      if (typeof item === "string") return escapeHTML(item);
+
+      const name = item.name || item.title ||
+        item.product_name || item.service_name ||
+        item.item_name || "Item";
+
+      const quantity = item.quantity || item.qty || "";
+
+      return escapeHTML(name) +
+        (quantity ? " × " + escapeHTML(quantity) : "");
+    }).join(", ");
+  }
+
+  if (typeof data === "object") {
+    const name = data.name || data.title ||
+      data.product_name || data.service_name;
+
+    if (name) return "Service / Items: " + escapeHTML(name);
+    return "Service / Items: " + escapeHTML(JSON.stringify(data));
+  }
+
+  return "Service / Items: " + escapeHTML(data);
+}
+
+function formatDate(value) {
+  if (!value) return "Not available";
+
+  const date = new Date(value);
+  if (isNaN(date.getTime())) return escapeHTML(value);
+
+  return date.toLocaleString("en-IN", {
+    day:"2-digit",
+    month:"2-digit",
+    year:"numeric",
+    hour:"2-digit",
+    minute:"2-digit"
+  });
+}
+
+function todayKey() {
+  const d = new Date();
+  return d.getFullYear() + "-" +
+    String(d.getMonth()+1).padStart(2,"0") + "-" +
+    String(d.getDate()).padStart(2,"0");
+}
+
+function isToday(value) {
+  if (!value) return false;
+  const d = new Date(value);
+  if (isNaN(d.getTime())) return false;
+
+  return d.getFullYear() + "-" +
+    String(d.getMonth()+1).padStart(2,"0") + "-" +
+    String(d.getDate()).padStart(2,"0") === todayKey();
+}
+
+function playNotification() {
+  if (!soundEnabled) return;
+
+  try {
+    if (!audioContext) {
+      audioContext = new (window.AudioContext ||
+        window.webkitAudioContext)();
+    }
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(880, audioContext.currentTime);
+    oscillator.frequency.setValueAtTime(1175, audioContext.currentTime + 0.15);
+
+    gain.gain.setValueAtTime(0.001, audioContext.currentTime);
+    gain.gain.linearRampToValueAtTime(0.25, audioContext.currentTime + 0.03);
+    gain.gain.setValueAtTime(0.001, audioContext.currentTime + 0.5);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 0.55);
+  } catch (e) {
+    console.log("Sound unavailable", e);
+  }
+}
+
+async function enableSound() {
+  try {
+    audioContext = new (window.AudioContext ||
+      window.webkitAudioContext)();
+
+    await audioContext.resume();
+    soundEnabled = true;
+    $("soundButton").textContent = "🔊 SOUND ENABLED";
+    $("soundButton").style.background = "#00d99a";
+    playNotification();
+  } catch (e) {
+    alert("Please allow sound in your browser.");
+  }
+}
+
+function showLogin() {
+  $("loginScreen").style.display = "flex";
+}
+
+function hideLogin() {
+  $("loginScreen").style.display = "none";
+}
+
+async function login(password) {
+  $("error").textContent = "";
+  $("loginButton").textContent = "PLEASE WAIT...";
+  $("loginButton").disabled = true;
+
+  try {
+    const response = await fetch(API + "/dashboard-login", {
       method:"POST",
       headers:{"Content-Type":"application/json"},
       body:JSON.stringify({password})
     });
 
-    const result=await response.json();
+    const data = await response.json();
 
-    if(!response.ok || !result.ok){
-      throw new Error(result.error || "Login failed");
+    if (!response.ok || !data.token) {
+      throw new Error(data.error || "Login failed. Check password.");
     }
 
-    sessionToken=result.token;
-    sessionStorage.setItem("lits_session",sessionToken);
+    token = data.token;
+    sessionStorage.setItem(SESSION_KEY, token);
 
-    document.getElementById("loginScreen").style.display="none";
-    document.getElementById("password").value="";
-
-    previousOrderIds=new Set();
-    firstLoad=true;
-
+    hideLogin();
+    knownOrderIds = new Set();
+    firstLoad = true;
     await loadOrders();
 
-  }catch(e){
-    error.textContent=e.message || "Unable to connect.";
-  }finally{
-    button.disabled=false;
-    button.textContent="LOGIN TO DASHBOARD";
+  } catch (error) {
+    $("error").textContent = error.message || "Unable to login.";
+  } finally {
+    $("loginButton").textContent = "LOGIN";
+    $("loginButton").disabled = false;
   }
 }
 
-function logout(){
-  sessionToken="";
-  sessionStorage.removeItem("lits_session");
-  clearInterval(window.refreshTimer);
-  document.getElementById("loginScreen").style.display="flex";
-  document.getElementById("connection").textContent="LOGGED OUT";
-}
-
-document.getElementById("password").addEventListener("keydown",e=>{
-  if(e.key==="Enter") login();
+$("loginForm").addEventListener("submit", event => {
+  event.preventDefault();
+  login($("password").value);
 });
 
-function statusGroup(status){
-  const s=String(status||"").toLowerCase();
-
-  if(/ready|pickup|pick up/.test(s)) return "ready";
-  if(/complete|delivered|closed/.test(s)) return "done";
-  if(/process|progress|repairing|working|assigned/.test(s)) return "work";
-  return "new";
+function logout() {
+  token = null;
+  sessionStorage.removeItem(SESSION_KEY);
+  knownOrderIds.clear();
+  showLogin();
 }
 
-function parseItems(order){
-  try{
-    const items=typeof order.items_json==="string"
-      ? JSON.parse(order.items_json)
-      : order.items_json;
-
-    if(Array.isArray(items)){
-      return items.map(item=>{
-        if(typeof item==="string") return item;
-        return item.name || item.title || item.product_name ||
-          item.service_name || JSON.stringify(item);
-      }).join(", ");
-    }
-
-    if(items && typeof items==="object") return JSON.stringify(items);
-  }catch(e){}
-
-  return "Service details not available";
-}
-
-function orderCard(order){
-  const number=order.order_number || order.order_id || "Order";
-  const name=order.customer_name || "Customer";
-  const phone=order.customer_phone || "Not provided";
-  const status=order.status || "New";
-  const details=parseItems(order);
-  const amount=order.total ? "₹"+order.total : "Not specified";
-  const date=order.updated_at
-    ? new Date(order.updated_at).toLocaleString()
-    : "";
+function orderCard(order) {
+  const orderNo = order.order_number || ("OD-" + order.order_id);
+  const customer = order.customer_name || "Customer";
+  const phone = order.customer_phone || "Not available";
+  const total = order.total ? "₹" + order.total : "Not available";
+  const items = formatItems(order.items_json);
+  const updated = formatDate(order.updated_at);
+  const status = order.status || "Unknown";
 
   return `
-    <div class="order">
-      <strong>${escapeHTML(number)} • ${escapeHTML(name)}</strong>
-      <small>
-        Customer phone: <span class="phone">${escapeHTML(phone)}</span><br>
-        Service / Items: ${escapeHTML(details)}<br>
-        Amount: ${escapeHTML(amount)}<br>
-        Updated: ${escapeHTML(date)}
-      </small>
-      <span class="pill">${escapeHTML(status.toUpperCase())}</span>
+    <div class="order-card">
+      <div class="order-title">
+        ${escapeHTML(orderNo)} · ${escapeHTML(customer)}
+      </div>
+      <div class="order-info">
+        Customer phone: ${escapeHTML(phone)}<br>
+        ${items}<br>
+        Amount: ${escapeHTML(total)}<br>
+        Updated: ${updated}<br>
+      </div>
+      <span class="status-tag">${escapeHTML(status.toUpperCase())}</span>
     </div>
   `;
 }
 
-function renderList(id,orders,emptyText){
-  const el=document.getElementById(id);
-  el.innerHTML=orders.length
-    ? orders.map(orderCard).join("")
-    : `<div class="empty">${escapeHTML(emptyText)}</div>`;
+function renderOrders(orders) {
+  const groups = {
+    new:[],
+    work:[],
+    ready:[],
+    done:[],
+    cancelled:[]
+  };
+
+  orders.forEach(order => {
+    const group = statusGroup(order.status);
+    groups[group].push(order);
+  });
+
+  // Completed Today uses updated_at because the current database
+  // stores the last update time, not a separate creation timestamp.
+  const completedToday = groups.done.filter(order =>
+    isToday(order.updated_at)
+  );
+
+  $("nNew").textContent = groups.new.length;
+  $("nWork").textContent = groups.work.length;
+  $("nReady").textContent = groups.ready.length;
+  $("nDone").textContent = completedToday.length;
+  $("nCancelled").textContent = groups.cancelled.length;
+
+  $("newOrders").innerHTML = groups.new.length
+    ? groups.new.map(orderCard).join("")
+    : '<div class="empty">No new orders</div>';
+
+  $("workOrders").innerHTML = groups.work.length
+    ? groups.work.map(orderCard).join("")
+    : '<div class="empty">No processing orders</div>';
+
+  $("readyOrders").innerHTML = groups.ready.length
+    ? groups.ready.map(orderCard).join("")
+    : '<div class="empty">No ready orders</div>';
+
+  $("doneOrders").innerHTML = completedToday.length
+    ? completedToday.map(orderCard).join("")
+    : '<div class="empty">No completed orders today</div>';
 }
 
-async function loadOrders(){
-  if(!sessionToken || loadingOrders) return;
-  loadingOrders=true;
+async function loadOrders() {
+  if (!token || loading) return;
 
-  try{
-    const response=await fetch(API+"/orders",{
+  loading = true;
+  $("connection").textContent = "● UPDATING...";
+
+  try {
+    const response = await fetch(API + "/orders", {
       method:"GET",
       headers:{
-        "Authorization":"Bearer "+sessionToken
-      },
-      cache:"no-store"
-    });
-
-    if(response.status===401){
-      logout();
-      document.getElementById("loginError").textContent=
-        "Session expired. Please log in again.";
-      return;
-    }
-
-    if(!response.ok) throw new Error("Server returned "+response.status);
-
-    const result=await response.json();
-    if(!result.ok) throw new Error(result.error || "Unable to load orders");
-
-    const orders=result.orders || [];
-
-    const groups={new:[],work:[],ready:[],done:[]};
-
-    orders.forEach(order=>{
-      const group=statusGroup(order.status);
-      groups[group].push(order);
-    });
-
-    document.getElementById("nNew").textContent=groups.new.length;
-    document.getElementById("nWork").textContent=groups.work.length;
-    document.getElementById("nReady").textContent=groups.ready.length;
-
-    const today=new Date().toDateString();
-    const completedToday=groups.done.filter(order=>{
-      const d=new Date(order.updated_at);
-      return !isNaN(d) && d.toDateString()===today;
-    });
-
-    document.getElementById("nDone").textContent=completedToday.length;
-
-    renderList("newList",groups.new,"No new orders");
-    renderList("workList",groups.work,"No processing orders");
-    renderList("readyList",groups.ready,"No ready orders");
-    renderList("doneList",completedToday,"No completed orders today");
-
-    const currentIds=new Set(orders.map(o=>String(o.order_id)));
-
-    if(!firstLoad){
-      const hasNew=[...currentIds].some(id=>!previousOrderIds.has(id));
-      if(hasNew){
-        showNotice("NEW LITS SERVICE ORDER RECEIVED!");
-        tone();
+        "Authorization":"Bearer " + token
       }
+    });
+
+    if (response.status === 401) {
+      logout();
+      throw new Error("Session expired. Please login again.");
     }
 
-    previousOrderIds=currentIds;
-    firstLoad=false;
+    if (!response.ok) {
+      throw new Error("Unable to load orders. HTTP " + response.status);
+    }
 
-    document.getElementById("connection").textContent=
-      "● LIVE • "+new Date().toLocaleTimeString();
+    const data = await response.json();
 
-  }catch(e){
-    console.error("Dashboard error:",e);
-    document.getElementById("connection").textContent=
-      "CONNECTION ERROR";
-  }finally{
-    loadingOrders=false;
+    if (!data.ok || !Array.isArray(data.orders)) {
+      throw new Error("Unexpected order response.");
+    }
+
+    const orders = data.orders;
+
+    // Play sound only for newly appearing orders after the first load.
+    const currentIds = new Set(
+      orders.map(order => String(order.order_id))
+    );
+
+    if (!firstLoad) {
+      const newOrderArrived = orders.some(order =>
+        !knownOrderIds.has(String(order.order_id))
+      );
+
+      if (newOrderArrived) playNotification();
+    }
+
+    knownOrderIds = currentIds;
+    firstLoad = false;
+
+    renderOrders(orders);
+    $("connection").textContent =
+      "● LIVE · LAST UPDATED " +
+      new Date().toLocaleTimeString("en-IN");
+
+  } catch (error) {
+    console.error(error);
+    $("connection").textContent = "● CONNECTION ERROR";
+  } finally {
+    loading = false;
   }
 }
 
-if(sessionToken){
-  document.getElementById("loginScreen").style.display="none";
-  loadOrders();
+function updateClock() {
+  const now = new Date();
+
+  $("clock").textContent = now.toLocaleTimeString("en-IN", {
+    hour:"2-digit",
+    minute:"2-digit",
+    second:"2-digit"
+  });
+
+  $("date").textContent = now.toLocaleDateString("en-IN", {
+    weekday:"long",
+    day:"2-digit",
+    month:"short",
+    year:"numeric"
+  });
 }
 
-window.refreshTimer=setInterval(()=>{
-  if(sessionToken) loadOrders();
-},REFRESH_MS);
+updateClock();
+setInterval(updateClock, 1000);
+
+if (token) {
+  hideLogin();
+  loadOrders();
+} else {
+  showLogin();
+}
+
+setInterval(() => {
+  if (token) loadOrders();
+}, 10000);
 </script>
 
 </body>
