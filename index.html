@@ -645,6 +645,34 @@ button.logout {
 .welcome-services {display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:28px}
 .welcome-service {padding:10px 16px;border:1px solid #e2ebf5;border-radius:30px;background:#f7faff;color:#315574;font-size:clamp(11px,1.4vw,14px);font-weight:800}
 .welcome-tagline {margin-top:30px;color:#159b70;font-size:clamp(11px,1.4vw,14px);font-weight:900;letter-spacing:2px}
+/* LITS APP PROMOTION SCREEN */
+#appPromoScreen {
+  position:fixed; inset:0; z-index:40;
+  display:flex; align-items:center; justify-content:center; padding:24px;
+  background:radial-gradient(circle at 15% 20%,rgba(57,133,214,.14),transparent 32%),
+             radial-gradient(circle at 85% 80%,rgba(21,155,112,.12),transparent 30%),
+             linear-gradient(135deg,#fff,#f2f7fd 60%,#eaf3fc);
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .55s ease,visibility .55s ease;
+}
+#appPromoScreen.show {opacity:1; visibility:visible}
+.app-promo-card {
+  width:min(900px,94vw); text-align:center; padding:clamp(28px,5vw,58px) 24px;
+  border:1px solid #3985d628; border-radius:30px; background:rgba(255,255,255,.94);
+  box-shadow:0 24px 80px #19365320; transform:translateY(24px) scale(.96); opacity:0;
+  transition:transform .65s cubic-bezier(.2,1.2,.4,1),opacity .45s ease;
+}
+#appPromoScreen.show .app-promo-card {transform:translateY(0) scale(1);opacity:1}
+.app-promo-icon {width:88px;height:88px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;
+  border-radius:26px;color:#fff;background:linear-gradient(145deg,#193653,#3985d6);font-size:43px;
+  box-shadow:0 12px 28px #3985d640;animation:welcomeFloat 2s ease-in-out infinite}
+.app-promo-eyebrow {color:#159b70;font-size:clamp(11px,1.5vw,15px);font-weight:900;letter-spacing:4px;margin-bottom:12px}
+.app-promo-title {margin:0;color:#193653;font-size:clamp(32px,6vw,68px);line-height:1.08;font-weight:950;letter-spacing:-1.8px}
+.app-promo-title span {color:#3985d6}
+.app-promo-message {max-width:680px;margin:20px auto 0;color:#61758c;font-size:clamp(14px,2vw,21px);line-height:1.6;font-weight:600}
+.app-promo-features {display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:26px}
+.app-promo-feature {padding:10px 16px;border:1px solid #e2ebf5;border-radius:30px;background:#f7faff;color:#315574;font-size:clamp(11px,1.4vw,14px);font-weight:800}
+.app-promo-cta {display:inline-block;margin-top:28px;padding:13px 24px;border-radius:30px;background:#193653;color:#fff;font-weight:900;font-size:clamp(12px,1.5vw,16px);letter-spacing:.5px}
 @keyframes welcomeFloat {0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @media(max-width:520px) {
   .welcome-content {border-radius:20px}
@@ -877,6 +905,22 @@ button.logout {
   </div>
 </div>
 
+<!-- AUTOMATIC LITS APP PROMOTION SCREEN (NO QR CODE) -->
+<div id="appPromoScreen" aria-hidden="true">
+  <div class="app-promo-card">
+    <div class="app-promo-icon">📱</div>
+    <div class="app-promo-eyebrow">LITS SERVICE APP</div>
+    <h1 class="app-promo-title">DOWNLOAD THE <span>LITS APP</span></h1>
+    <p class="app-promo-message">Stay connected with Lavanya IT Solutions. Keep your service requests and updates handy with the LITS app.</p>
+    <div class="app-promo-features">
+      <span class="app-promo-feature">⚡ Easy Service Requests</span>
+      <span class="app-promo-feature">🔔 Service Updates</span>
+      <span class="app-promo-feature">🛠️ LITS Support</span>
+    </div>
+    <div class="app-promo-cta">ASK OUR TEAM FOR THE APP LINK</div>
+  </div>
+</div>
+
 <!-- NEW ORDER CENTRE POPUP -->
 <div id="orderPopup">
   <div class="popup-box">
@@ -915,34 +959,41 @@ let popupTimer = null;
 const $ = id => document.getElementById(id);
 
 
-/* 15 SECONDS DASHBOARD, THEN 4 SECONDS WELCOME; REPEATS */
-let welcomeTimer = null;
-let welcomeHideTimer = null;
+/* ALTERNATING PROMOTION CYCLE:
+   Dashboard 15s → Welcome 4s → Dashboard 15s → App promo 4s → repeat */
+let promoTimer = null;
+let promoHideTimer = null;
 
 function stopWelcomeCycle() {
-  if (welcomeTimer) clearTimeout(welcomeTimer);
-  if (welcomeHideTimer) clearTimeout(welcomeHideTimer);
-  welcomeTimer = null;
-  welcomeHideTimer = null;
-  const screen = $("welcomeScreen");
-  if (screen) screen.classList.remove("show");
+  if (promoTimer) clearTimeout(promoTimer);
+  if (promoHideTimer) clearTimeout(promoHideTimer);
+  promoTimer = null;
+  promoHideTimer = null;
+  const welcome = $("welcomeScreen");
+  const appPromo = $("appPromoScreen");
+  if (welcome) welcome.classList.remove("show");
+  if (appPromo) appPromo.classList.remove("show");
 }
 
 function startWelcomeCycle() {
   stopWelcomeCycle();
-  function showNext() {
-    welcomeTimer = setTimeout(() => {
-      $("welcomeScreen").classList.add("show");
-      welcomeHideTimer = setTimeout(() => {
-        $("welcomeScreen").classList.remove("show");
-        welcomeHideTimer = null;
-        showNext();
+  let nextPromotion = "welcome";
+
+  function schedulePromotion() {
+    promoTimer = setTimeout(() => {
+      const screen = nextPromotion === "welcome" ? $("welcomeScreen") : $("appPromoScreen");
+      screen.classList.add("show");
+      promoHideTimer = setTimeout(() => {
+        screen.classList.remove("show");
+        promoHideTimer = null;
+        nextPromotion = nextPromotion === "welcome" ? "app" : "welcome";
+        schedulePromotion();
       }, 4000);
     }, 15000);
   }
-  showNext();
-}
 
+  schedulePromotion();
+}
 
 
 function escapeHTML(value) {
