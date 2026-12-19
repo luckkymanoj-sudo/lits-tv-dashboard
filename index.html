@@ -1,147 +1,651 @@
-from pathlib import Path
 
-src = Path("/mnt/data/Pasted text(3).txt")
-html = src.read_text(encoding="utf-8")
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LITS | Premium Service Dashboard</title>
 
-css_marker = "/* RESPONSIVE */"
-welcome_css = r"""
-/* PERIODIC CUSTOMER WELCOME SCREEN */
-#welcomeScreen {
-  position:fixed;
-  inset:0;
-  z-index:40;
+<style>
+:root {
+  --navy:#193653;
+  --blue:#3985d6;
+  --cyan:#1685c7;
+  --green:#159b70;
+  --orange:#d58b28;
+  --red:#dc626b;
+  --purple:#8b70ca;
+  --text:#253b53;
+  --muted:#8492a4;
+  --border:#e7ecf2;
+  --bg:#f4f6fa;
+  --white:#ffffff;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  padding:15px;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,Helvetica,sans-serif;
+  min-height:100vh;
+}
+
+button,input {font-family:inherit}
+
+/* HEADER */
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  padding:14px 19px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:15px;
+  box-shadow:0 3px 15px rgba(32,55,82,.045);
+  margin-bottom:15px;
+}
+
+.brand-area {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand-icon {
+  width:45px;
+  height:45px;
+  border-radius:13px;
+  background:linear-gradient(145deg,#173e69,#287bc4);
+  color:white;
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:24px;
-  background:
-    radial-gradient(circle at 15% 20%, rgba(57,133,214,.12), transparent 32%),
-    radial-gradient(circle at 85% 80%, rgba(21,155,112,.10), transparent 30%),
-    linear-gradient(135deg,#ffffff 0%,#f2f7fd 55%,#eaf3fc 100%);
+  box-shadow:0 4px 10px #286fb52b;
+}
+
+.brand-icon svg {
+  width:25px;
+  height:25px;
+}
+
+.brand {
+  font-size:clamp(21px,2.7vw,32px);
+  font-weight:900;
+  letter-spacing:-.6px;
+  color:var(--navy);
+}
+
+.brand span {color:#3985d6}
+
+.subtitle {
+  font-size:10px;
+  letter-spacing:1.8px;
+  margin-top:5px;
+  color:var(--muted);
+  font-weight:700;
+}
+
+.live-area {
+  text-align:right;
+}
+
+.live {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:11px;
+  color:var(--green);
+  font-weight:800;
+  background:#eaf8f1;
+  padding:6px 10px;
+  border-radius:30px;
+}
+
+.live-dot {
+  width:7px;
+  height:7px;
+  background:#16a36f;
+  border-radius:50%;
+  box-shadow:0 0 0 4px #16a36f20;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% {box-shadow:0 0 0 7px #16a36f08}
+}
+
+#clock {
+  font-size:19px;
+  font-weight:800;
+  color:var(--navy);
+  margin-top:5px;
+}
+
+#date {
+  font-size:10px;
+  color:var(--muted);
+  margin-top:2px;
+}
+
+/* SECTION HEADINGS */
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:16px 2px 10px;
+}
+
+.section-heading h2 {
+  margin:0;
+  font-size:14px;
+  font-weight:850;
+  color:var(--navy);
+}
+
+.section-heading span {
+  font-size:10px;
+  color:var(--muted);
+}
+
+/* STAT CARDS */
+.stats {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:11px;
+  margin:0 0 17px;
+}
+
+.stat {
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:13px;
+  min-width:0;
+  box-shadow:0 3px 13px rgba(32,55,82,.035);
+  position:relative;
+  overflow:hidden;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+
+.stat:hover {
+  transform:translateY(-2px);
+  box-shadow:0 7px 20px rgba(32,55,82,.08);
+}
+
+.stat-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:5px;
+}
+
+.stat-icon {
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.stat-icon svg {
+  width:19px;
+  height:19px;
+}
+
+.stat label {
+  display:block;
+  font-size:9px;
+  font-weight:800;
+  color:#718197;
+  letter-spacing:.45px;
+  margin-top:11px;
+}
+
+.num {
+  font-size:clamp(25px,3vw,35px);
+  font-weight:900;
+  margin-top:4px;
+  line-height:1.1;
+  color:var(--orange);
+}
+
+#nWork {color:var(--blue)}
+#nReady {color:var(--green)}
+#nDone {color:#64748b}
+#nCancelled {color:var(--red)}
+
+.stat.new-stat .stat-icon {background:#fff3df;color:#d58b28}
+.stat.work-stat .stat-icon {background:#e7f3ff;color:#3985d6}
+.stat.ready-stat .stat-icon {background:#e5f8ef;color:#159b70}
+.stat.done-stat .stat-icon {background:#edf0f5;color:#64748b}
+.stat.cancel-stat .stat-icon {background:#fff0f0;color:#dc626b}
+
+/* ORDER BOARD */
+.board {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:11px;
+  align-items:stretch;
+}
+
+.column {
+  min-width:0;
+  min-height:230px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:12px;
+  box-shadow:0 3px 13px rgba(32,55,82,.035);
+}
+
+.column-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:5px;
+  padding-bottom:11px;
+  border-bottom:1px solid #edf0f5;
+  margin-bottom:11px;
+}
+
+.column-title {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.25px;
+}
+
+.column-title svg {
+  width:17px;
+  height:17px;
+  flex-shrink:0;
+}
+
+.column-count {
+  min-width:23px;
+  height:23px;
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:10px;
+  font-weight:900;
+  background:#f1f4f8;
+  color:#64748b;
+}
+
+.new .column-title {color:#d58b28}
+.work .column-title {color:#3985d6}
+.ready .column-title {color:#159b70}
+.done .column-title {color:#64748b}
+
+.new .column-count {background:#fff3df;color:#c27b19}
+.work .column-count {background:#e7f3ff;color:#2878c0}
+.ready .column-count {background:#e5f8ef;color:#159b70}
+.done .column-count {background:#edf0f5;color:#64748b}
+
+/* ORDER CARDS */
+.order-card {
+  background:#f9fbfd;
+  border:1px solid #e9eef4;
+  border-left:4px solid #3985d6;
+  border-radius:10px;
+  padding:11px;
+  margin-bottom:9px;
+  overflow-wrap:anywhere;
+  transition:background .2s ease,transform .2s ease;
+}
+
+.order-card:hover {
+  background:#f1f7ff;
+  transform:translateY(-1px);
+}
+
+.order-title {
+  font-size:11px;
+  font-weight:900;
+  margin-bottom:7px;
+  color:#203b59;
+}
+
+.order-info {
+  font-size:10px;
+  line-height:1.7;
+  color:#687b91;
+}
+
+.status-tag {
+  display:inline-block;
+  margin-top:7px;
+  padding:4px 9px;
+  border-radius:20px;
+  background:#e8f3ff;
+  color:#2878c0;
+  font-size:9px;
+  font-weight:850;
+}
+
+.empty {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:8px;
+  font-size:10px;
+  color:#a0adbb;
+  padding:25px 5px;
+  text-align:center;
+}
+
+.empty svg {
+  width:25px;
+  height:25px;
+  opacity:.5;
+}
+
+/* FOOTER AND CONTROLS */
+.footer {
+  margin-top:14px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:12px 14px;
+  text-align:center;
+  font-size:10px;
+  font-weight:800;
+  color:#647b94;
+  letter-spacing:.4px;
+}
+
+.controls {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px;
+}
+
+button {
+  border:0;
+  border-radius:8px;
+  padding:10px 14px;
+  font-weight:800;
+  font-size:10px;
+  cursor:pointer;
+  color:white;
+  background:#3985d6;
+}
+
+button.secondary {
+  background:#e7f3ff;
+  color:#2878c0;
+  border:1px solid #d2e8fb;
+}
+
+button.logout {
+  background:#fff0f0;
+  color:#c34e59;
+  border:1px solid #f7d8dc;
+}
+
+#connection {
+  font-size:10px;
+  color:var(--green);
+  font-weight:800;
+}
+
+.note {
+  text-align:center;
+  font-size:9px;
+  color:#9aa7b6;
+  margin-top:10px;
+  letter-spacing:.4px;
+}
+
+/* NEW ORDER POPUP */
+#orderPopup {
+  position:fixed;
+  inset:0;
+  z-index:50;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(17,37,61,.38);
+  backdrop-filter:blur(6px);
   opacity:0;
   visibility:hidden;
   pointer-events:none;
-  transition:opacity .55s ease, visibility .55s ease;
+  transition:opacity .3s ease,visibility .3s ease;
 }
-#welcomeScreen.show {
+
+#orderPopup.show {
   opacity:1;
   visibility:visible;
 }
-.welcome-content {
-  width:min(900px,94vw);
+
+.popup-box {
+  width:min(440px,90vw);
+  padding:32px 25px;
   text-align:center;
-  padding:clamp(28px,5vw,58px) 24px;
-  border:1px solid rgba(57,133,214,.16);
-  border-radius:30px;
-  background:rgba(255,255,255,.88);
-  box-shadow:0 24px 80px rgba(25,54,83,.12);
-  transform:translateY(24px) scale(.96);
+  border-radius:22px;
+  border:2px solid #16b77e;
+  background:linear-gradient(145deg,#fff,#f0f8ff);
+  box-shadow:0 0 25px #00b87933,0 15px 55px #12345a33;
+  transform:scale(.65);
   opacity:0;
-  transition:transform .65s cubic-bezier(.2,1.2,.4,1),opacity .45s ease;
+  transition:transform .4s cubic-bezier(.2,1.5,.5,1),opacity .3s;
   position:relative;
   overflow:hidden;
 }
-#welcomeScreen.show .welcome-content {
-  transform:translateY(0) scale(1);
+
+#orderPopup.show .popup-box {
+  transform:scale(1);
   opacity:1;
 }
-.welcome-content:before {
+
+.popup-box:before {
   content:"";
   position:absolute;
-  width:260px;
-  height:260px;
-  border-radius:50%;
-  background:#3985d60b;
-  top:-150px;
-  left:-90px;
+  inset:-50%;
+  background:linear-gradient(120deg,transparent,#3985d61a,transparent);
+  transform:rotate(25deg);
+  animation:shine 2s linear infinite;
 }
-.welcome-content:after {
-  content:"";
-  position:absolute;
-  width:300px;
-  height:300px;
-  border-radius:50%;
-  background:#159b700b;
-  bottom:-190px;
-  right:-100px;
+
+@keyframes shine {
+  from {transform:translateX(-70%) rotate(25deg)}
+  to {transform:translateX(70%) rotate(25deg)}
 }
-.welcome-mark {
-  width:76px;
-  height:76px;
-  margin:0 auto 22px;
+
+.check-circle {
+  width:82px;
+  height:82px;
+  margin:0 auto 18px;
+  border-radius:50%;
   display:flex;
   align-items:center;
   justify-content:center;
-  border-radius:23px;
-  color:#fff;
-  background:linear-gradient(145deg,#193653,#3985d6);
-  box-shadow:0 12px 28px rgba(57,133,214,.25);
-  animation:welcomeFloat 2s ease-in-out infinite;
+  background:linear-gradient(145deg,#00e9a0,#079c69);
+  box-shadow:0 0 0 9px #00e6a022,0 0 35px #00e6a099;
   position:relative;
-  z-index:1;
+  animation:popCheck .55s cubic-bezier(.2,1.5,.5,1) both;
 }
-.welcome-mark svg {width:39px;height:39px}
-.welcome-eyebrow {
-  color:#3985d6;
-  font-size:clamp(11px,1.5vw,15px);
+
+.check-circle svg {
+  width:48px;
+  height:48px;
+  fill:none;
+  stroke:white;
+  stroke-width:5;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+@keyframes popCheck {
+  0% {transform:scale(0) rotate(-30deg)}
+  100% {transform:scale(1) rotate(0)}
+}
+
+.popup-title {
+  color:#193653;
+  font-size:clamp(21px,4vw,30px);
   font-weight:900;
-  letter-spacing:4px;
   margin-bottom:12px;
   position:relative;
-  z-index:1;
 }
-.welcome-title {
-  margin:0;
-  color:#193653;
-  font-size:clamp(30px,6vw,66px);
-  line-height:1.08;
-  font-weight:950;
-  letter-spacing:-1.8px;
+
+.popup-order {
+  color:#3985d6;
+  font-size:clamp(18px,3vw,24px);
+  font-weight:900;
+  margin-bottom:9px;
   position:relative;
-  z-index:1;
 }
-.welcome-title span {color:#3985d6}
-.welcome-message {
-  max-width:680px;
-  margin:20px auto 0;
-  color:#61758c;
-  font-size:clamp(14px,2vw,21px);
-  line-height:1.6;
-  font-weight:600;
+
+.popup-customer {
+  color:#52677f;
+  font-size:16px;
+  font-weight:bold;
+  overflow-wrap:anywhere;
   position:relative;
-  z-index:1;
 }
-.welcome-services {
+
+.popup-label {
+  display:inline-block;
+  margin-top:17px;
+  padding:8px 19px;
+  border-radius:30px;
+  background:#159b70;
+  color:white;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:1px;
+  position:relative;
+}
+
+.popup-spark {
+  position:absolute;
+  color:#d58b28;
+  font-size:23px;
+  animation:sparkle 1s ease-in-out infinite alternate;
+}
+
+.spark-one {top:17px;left:22px}
+.spark-two {top:23px;right:25px;animation-delay:.3s}
+.spark-three {bottom:18px;left:30px;animation-delay:.5s}
+.spark-four {bottom:20px;right:28px;animation-delay:.2s}
+
+@keyframes sparkle {
+  from {transform:scale(.6) rotate(0);opacity:.4}
+  to {transform:scale(1.3) rotate(25deg);opacity:1}
+}
+
+/* LOGIN */
+#loginScreen {
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:linear-gradient(135deg,#eef4fb,#e5edf7);
   display:flex;
   justify-content:center;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:28px;
-  position:relative;
-  z-index:1;
+  align-items:center;
+  padding:20px;
 }
-.welcome-service {
-  padding:10px 16px;
-  border:1px solid #e2ebf5;
-  border-radius:30px;
-  background:#f7faff;
-  color:#315574;
-  font-size:clamp(11px,1.4vw,14px);
-  font-weight:800;
+
+.login-box {
+  width:min(360px,100%);
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:28px;
+  text-align:center;
+  box-shadow:0 15px 45px #183b6018;
 }
-.welcome-tagline {
-  margin-top:30px;
-  color:#159b70;
-  font-size:clamp(11px,1.4vw,14px);
-  font-weight:900;
-  letter-spacing:2px;
-  position:relative;
-  z-index:1;
+
+.login-box h2 {
+  margin:0 0 8px;
+  font-size:23px;
+  color:#193653;
 }
-@keyframes welcomeFloat {
-  0%,100% {transform:translateY(0)}
-  50% {transform:translateY(-7px)}
+
+.login-box h2 span {color:#3985d6}
+
+.login-box p {
+  font-size:12px;
+  color:#8492a4;
 }
+
+.login-box input {
+  width:100%;
+  padding:13px;
+  margin:15px 0 10px;
+  border-radius:8px;
+  border:1px solid #dce5ef;
+  background:#f8fafc;
+  color:#193653;
+  font-size:15px;
+}
+
+.login-box button {
+  width:100%;
+  padding:13px;
+  font-size:13px;
+}
+
+#error {
+  color:#dc626b;
+  font-size:11px;
+  margin-top:10px;
+}
+
+
+/* PERIODIC CUSTOMER WELCOME SCREEN */
+#welcomeScreen {
+  position:fixed; inset:0; z-index:40;
+  display:flex; align-items:center; justify-content:center;
+  padding:24px;
+  background:radial-gradient(circle at 15% 20%,rgba(57,133,214,.12),transparent 32%),
+             radial-gradient(circle at 85% 80%,rgba(21,155,112,.10),transparent 30%),
+             linear-gradient(135deg,#fff,#f2f7fd 60%,#eaf3fc);
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .55s ease,visibility .55s ease;
+}
+#welcomeScreen.show {opacity:1; visibility:visible}
+.welcome-content {
+  width:min(900px,94vw); text-align:center;
+  padding:clamp(28px,5vw,58px) 24px;
+  border:1px solid #3985d628; border-radius:30px;
+  background:rgba(255,255,255,.92);
+  box-shadow:0 24px 80px #19365320;
+  transform:translateY(24px) scale(.96); opacity:0;
+  transition:transform .65s cubic-bezier(.2,1.2,.4,1),opacity .45s ease;
+}
+#welcomeScreen.show .welcome-content {transform:translateY(0) scale(1);opacity:1}
+.welcome-mark {
+  width:76px;height:76px;margin:0 auto 22px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:23px;color:#fff;
+  background:linear-gradient(145deg,#193653,#3985d6);
+  box-shadow:0 12px 28px #3985d640;
+  animation:welcomeFloat 2s ease-in-out infinite;
+}
+.welcome-mark svg {width:39px;height:39px}
+.welcome-eyebrow {color:#3985d6;font-size:clamp(11px,1.5vw,15px);font-weight:900;letter-spacing:4px;margin-bottom:12px}
+.welcome-title {margin:0;color:#193653;font-size:clamp(30px,6vw,66px);line-height:1.08;font-weight:950;letter-spacing:-1.8px}
+.welcome-title span {color:#3985d6}
+.welcome-message {max-width:680px;margin:20px auto 0;color:#61758c;font-size:clamp(14px,2vw,21px);line-height:1.6;font-weight:600}
+.welcome-services {display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:28px}
+.welcome-service {padding:10px 16px;border:1px solid #e2ebf5;border-radius:30px;background:#f7faff;color:#315574;font-size:clamp(11px,1.4vw,14px);font-weight:800}
+.welcome-tagline {margin-top:30px;color:#159b70;font-size:clamp(11px,1.4vw,14px);font-weight:900;letter-spacing:2px}
+@keyframes welcomeFloat {0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @media(max-width:520px) {
   .welcome-content {border-radius:20px}
   .welcome-title {letter-spacing:-.8px}
@@ -149,12 +653,208 @@ welcome_css = r"""
   .welcome-service {padding:8px 11px}
 }
 
-"""
-if css_marker not in html:
-    raise ValueError("Could not find CSS insertion point")
-html = html.replace(css_marker, welcome_css + css_marker, 1)
+/* RESPONSIVE */
+@media(max-width:900px) {
+  .stats {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .board {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 
-welcome_html = r"""
+@media(max-width:520px) {
+  body {padding:9px}
+  header {align-items:flex-start;padding:11px}
+  .brand-icon {width:35px;height:35px}
+  .stats {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .board {grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loginScreen">
+  <div class="login-box">
+    <h2>LAVANYA IT <span>SOLUTIONS</span></h2>
+    <p>LIVE SERVICE DASHBOARD</p>
+    <form id="loginForm">
+      <input id="password" type="password" placeholder="Enter dashboard password" required>
+      <button type="submit" id="loginButton">LOGIN</button>
+    </form>
+    <div id="error"></div>
+  </div>
+</div>
+
+<header>
+  <div class="brand-area">
+    <div class="brand-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="13" rx="2"/>
+        <path d="M8 21h8M12 17v4M7 9h10M7 12h6"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand">LAVANYA IT <span>SOLUTIONS</span></div>
+      <div class="subtitle">LIVE SERVICE OPERATIONS · LITS.HYD</div>
+    </div>
+  </div>
+
+  <div class="live-area">
+    <div class="live">
+      <span class="live-dot"></span>
+      LIVE CONNECTED
+    </div>
+    <div id="clock">--:--:--</div>
+    <div id="date"></div>
+  </div>
+</header>
+
+<div class="section-heading">
+  <h2>Service Overview</h2>
+  <span>Real-time order monitoring</span>
+</div>
+
+<section class="stats">
+
+  <div class="stat new-stat">
+    <div class="stat-top">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 5h16v14H4zM8 9h8M8 13h5"/>
+        </svg>
+      </div>
+    </div>
+    <label>NEW / PENDING</label>
+    <div class="num" id="nNew">0</div>
+  </div>
+
+  <div class="stat work-stat">
+    <div class="stat-top">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 12l-2-2z"/>
+        </svg>
+      </div>
+    </div>
+    <label>PROCESSING</label>
+    <div class="num" id="nWork">0</div>
+  </div>
+
+  <div class="stat ready-stat">
+    <div class="stat-top">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 7h18v13H3zM3 7l2-4h14l2 4M8 13l3 3 5-6"/>
+        </svg>
+      </div>
+    </div>
+    <label>READY FOR PICKUP</label>
+    <div class="num" id="nReady">0</div>
+  </div>
+
+  <div class="stat done-stat">
+    <div class="stat-top">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="m8 12 3 3 5-6"/>
+        </svg>
+      </div>
+    </div>
+    <label>COMPLETED TODAY</label>
+    <div class="num" id="nDone">0</div>
+  </div>
+
+  <div class="stat cancel-stat">
+    <div class="stat-top">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="m9 9 6 6m0-6-6 6"/>
+        </svg>
+      </div>
+    </div>
+    <label>CANCELLED</label>
+    <div class="num" id="nCancelled">0</div>
+  </div>
+
+</section>
+
+<div class="section-heading">
+  <h2>Live Service Orders</h2>
+  <span>Updated automatically every 10 seconds</span>
+</div>
+
+<section class="board">
+
+  <div class="column new">
+    <div class="column-heading">
+      <div class="column-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 5h16v14H4zM8 9h8M8 13h5"/>
+        </svg>
+        NEW / PENDING
+      </div>
+      <span class="column-count" id="newCount">0</span>
+    </div>
+    <div id="newOrders"></div>
+  </div>
+
+  <div class="column work">
+    <div class="column-heading">
+      <div class="column-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 12l-2-2z"/>
+        </svg>
+        PROCESSING
+      </div>
+      <span class="column-count" id="workCount">0</span>
+    </div>
+    <div id="workOrders"></div>
+  </div>
+
+  <div class="column ready">
+    <div class="column-heading">
+      <div class="column-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 7h18v13H3zM3 7l2-4h14l2 4M8 13l3 3 5-6"/>
+        </svg>
+        READY FOR PICKUP
+      </div>
+      <span class="column-count" id="readyCount">0</span>
+    </div>
+    <div id="readyOrders"></div>
+  </div>
+
+  <div class="column done">
+    <div class="column-heading">
+      <div class="column-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="m8 12 3 3 5-6"/>
+        </svg>
+        COMPLETED TODAY
+      </div>
+      <span class="column-count" id="doneCount">0</span>
+    </div>
+    <div id="doneOrders"></div>
+  </div>
+
+</section>
+
+<div class="footer">
+  ✦ LAVANYA IT SOLUTIONS &nbsp; · &nbsp; LAPTOPS &nbsp; · &nbsp; DESKTOPS &nbsp; · &nbsp; PRINTERS &nbsp; · &nbsp; CCTV
+</div>
+
+<div class="controls">
+  <button class="secondary" onclick="loadOrders()">↻ REFRESH NOW</button>
+  <button class="logout" onclick="logout()">LOGOUT</button>
+  <span id="connection">● CONNECTING...</span>
+</div>
+
+<div class="note">
+  LITS SERVICE MANAGEMENT SYSTEM · LIVE ORDER MONITORING
+</div>
+
+
 <!-- AUTOMATIC CUSTOMER WELCOME SCREEN -->
 <div id="welcomeScreen" aria-hidden="true">
   <div class="welcome-content">
@@ -166,10 +866,7 @@ welcome_html = r"""
     </div>
     <div class="welcome-eyebrow">A VERY WARM WELCOME TO</div>
     <h1 class="welcome-title">LAVANYA IT <span>SOLUTIONS</span></h1>
-    <p class="welcome-message">
-      Your one-stop destination for reliable technology, expert service
-      and smart solutions. We're happy to serve you!
-    </p>
+    <p class="welcome-message">Your one-stop destination for reliable technology, expert service and smart solutions. We're happy to serve you!</p>
     <div class="welcome-services">
       <span class="welcome-service">💻 Laptops & Desktops</span>
       <span class="welcome-service">🖨️ Printers</span>
@@ -180,72 +877,453 @@ welcome_html = r"""
   </div>
 </div>
 
-"""
-popup_marker = "<!-- NEW ORDER CENTRE POPUP -->"
-if popup_marker not in html:
-    raise ValueError("Could not find welcome HTML insertion point")
-html = html.replace(popup_marker, welcome_html + popup_marker, 1)
+<!-- NEW ORDER CENTRE POPUP -->
+<div id="orderPopup">
+  <div class="popup-box">
 
-# Add cycle state alongside existing popup timer.
-state_marker = "let popupTimer = null;"
-html = html.replace(
-    state_marker,
-    state_marker + "\nlet welcomeTimer = null;\nlet welcomeHideTimer = null;",
-    1
-)
+    <span class="popup-spark spark-one">✦</span>
+    <span class="popup-spark spark-two">✧</span>
+    <span class="popup-spark spark-three">✧</span>
+    <span class="popup-spark spark-four">✦</span>
 
-# Add cycle functions before showLogin.
-func_marker = "function showLogin() {"
-welcome_js = r"""
-/* SHOW WELCOME SCREEN FOR 4 SECONDS AFTER EACH 15-SECOND DASHBOARD PERIOD */
+    <div class="check-circle">
+      <svg viewBox="0 0 48 48">
+        <path d="M10 25 L20 35 L39 13"/>
+      </svg>
+    </div>
+
+    <div class="popup-title">NEW ORDER RECEIVED!</div>
+    <div class="popup-order" id="popupOrderNo">LITS ORDER</div>
+    <div class="popup-customer" id="popupCustomer">Customer</div>
+    <div class="popup-label">✓ ORDER SUCCESSFULLY RECEIVED</div>
+
+  </div>
+</div>
+
+<script>
+const API = "https://lits-zepio-api.luckkymanoj.workers.dev";
+const SESSION_KEY = "lits_session";
+
+let token = sessionStorage.getItem(SESSION_KEY);
+let knownOrderIds = new Set();
+let firstLoad = true;
+let soundEnabled = false;
+let audioContext = null;
+let loading = false;
+let popupTimer = null;
+
+const $ = id => document.getElementById(id);
+
+
+/* 15 SECONDS DASHBOARD, THEN 4 SECONDS WELCOME; REPEATS */
+let welcomeTimer = null;
+let welcomeHideTimer = null;
+
 function stopWelcomeCycle() {
   if (welcomeTimer) clearTimeout(welcomeTimer);
   if (welcomeHideTimer) clearTimeout(welcomeHideTimer);
   welcomeTimer = null;
   welcomeHideTimer = null;
-  $("welcomeScreen").classList.remove("show");
+  const screen = $("welcomeScreen");
+  if (screen) screen.classList.remove("show");
 }
 
 function startWelcomeCycle() {
   stopWelcomeCycle();
-
-  function scheduleNextWelcome() {
+  function showNext() {
     welcomeTimer = setTimeout(() => {
       $("welcomeScreen").classList.add("show");
-
       welcomeHideTimer = setTimeout(() => {
         $("welcomeScreen").classList.remove("show");
         welcomeHideTimer = null;
-        scheduleNextWelcome();
+        showNext();
       }, 4000);
     }, 15000);
   }
-
-  scheduleNextWelcome();
+  showNext();
 }
 
-"""
-if func_marker not in html:
-    raise ValueError("Could not find JavaScript insertion point")
-html = html.replace(func_marker, welcome_js + func_marker, 1)
 
-# Start only after successful login / when an existing session is present.
-html = html.replace(
-    "await loadOrders();\n  } catch(error) {",
-    "await loadOrders();\n    startWelcomeCycle();\n  } catch(error) {",
-    1
-)
-html = html.replace(
-    'function logout() {\n  token = null;',
-    'function logout() {\n  stopWelcomeCycle();\n  token = null;',
-    1
-)
-html = html.replace(
-    'if (token) {\n  hideLogin();\n  loadOrders();',
-    'if (token) {\n  hideLogin();\n  loadOrders();\n  startWelcomeCycle();',
-    1
-)
 
-out = Path("/mnt/data/index.html")
-out.write_text(html, encoding="utf-8")
-print(f"Created {out} ({len(html):,} characters). Welcome screen appears after 15 seconds for 4 seconds, then repeats.")
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+/* ZEPiO STATUS MAPPING */
+function statusGroup(status) {
+  const s = String(status || "").toLowerCase().trim().replace(/[-_]+/g," ");
+
+  if (/cancel|reject|void/.test(s)) return "cancelled";
+  if (/shipped|ready|pickup|pick up/.test(s)) return "ready";
+  if (/complete|delivered|closed/.test(s)) return "done";
+  if (/process|progress|preparing|repairing|working|assigned|delivery/.test(s))
+    return "work";
+
+  return "new";
+}
+
+function formatItems(items) {
+  if (!items) return "Service / Items: Not available";
+  let data = items;
+
+  if (typeof data === "string") {
+    try { data = JSON.parse(data); }
+    catch { return "Service / Items: " + escapeHTML(data); }
+  }
+
+  if (Array.isArray(data)) {
+    if (!data.length) return "Service / Items: Not available";
+    return "Service / Items: " + data.map(item => {
+      if (typeof item === "string") return escapeHTML(item);
+      const name = item.name || item.title || item.product_name ||
+        item.service_name || item.item_name || "Item";
+      const quantity = item.quantity || item.qty || "";
+      return escapeHTML(name) + (quantity ? " × " + escapeHTML(quantity) : "");
+    }).join(", ");
+  }
+
+  if (typeof data === "object") {
+    const name = data.name || data.title || data.product_name || data.service_name;
+    if (name) return "Service / Items: " + escapeHTML(name);
+    return "Service / Items: " + escapeHTML(JSON.stringify(data));
+  }
+
+  return "Service / Items: " + escapeHTML(data);
+}
+
+function formatDate(value) {
+  if (!value) return "Not available";
+  const date = new Date(value);
+  if (isNaN(date.getTime())) return escapeHTML(value);
+  return date.toLocaleString("en-IN", {
+    day:"2-digit",month:"2-digit",year:"numeric",
+    hour:"2-digit",minute:"2-digit"
+  });
+}
+
+function todayKey() {
+  const d = new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+
+function isToday(value) {
+  if (!value) return false;
+  const d = new Date(value);
+  if (isNaN(d.getTime())) return false;
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0") === todayKey();
+}
+
+/* SOUND INITIALIZATION */
+async function initializeSound() {
+  try {
+    if (!audioContext) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      audioContext = new AudioContextClass();
+    }
+
+    if (audioContext.state === "suspended") {
+      await audioContext.resume();
+    }
+
+    soundEnabled = audioContext.state === "running";
+    console.log("LITS sound state:", audioContext.state);
+  } catch(error) {
+    soundEnabled = false;
+    console.log("Browser sound activation:",error);
+  }
+}
+
+/* CASH COUNTER TRING-TRING SOUND */
+async function playNotification() {
+  try {
+    if (!audioContext) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      audioContext = new AudioContextClass();
+    }
+
+    if (audioContext.state === "suspended") {
+      await audioContext.resume();
+    }
+
+    if (audioContext.state !== "running") return;
+
+    soundEnabled = true;
+    const now = audioContext.currentTime;
+
+    function chime(frequency, start, duration, volume) {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(frequency, now + start);
+
+      gain.gain.setValueAtTime(0.001, now + start);
+      gain.gain.linearRampToValueAtTime(volume, now + start + 0.025);
+      gain.gain.exponentialRampToValueAtTime(
+        0.001, now + start + duration
+      );
+
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+      osc.start(now + start);
+      osc.stop(now + start + duration + 0.03);
+    }
+
+    chime(1046, 0.00, 0.32, 0.28);
+    chime(1318, 0.16, 0.38, 0.25);
+    chime(1568, 0.42, 0.48, 0.24);
+    chime(1318, 0.85, 0.38, 0.25);
+    chime(1568, 1.08, 0.50, 0.23);
+
+  } catch(error) {
+    console.log("Notification sound error:",error);
+  }
+}
+
+/* CENTRE SCREEN NEW ORDER POPUP */
+function showNewOrder(order) {
+  const orderNo = order.order_number || ("OD-"+order.order_id);
+  const customer = order.customer_name || "New Customer";
+
+  $("popupOrderNo").textContent = "LITS ORDER #" + orderNo;
+  $("popupCustomer").textContent = customer;
+
+  const popup = $("orderPopup");
+
+  popup.classList.remove("show");
+  void popup.offsetWidth;
+  popup.classList.add("show");
+
+  if (popupTimer) clearTimeout(popupTimer);
+
+  popupTimer = setTimeout(() => {
+    popup.classList.remove("show");
+  },4000);
+
+  playNotification();
+}
+
+function showLogin() {
+  $("loginScreen").style.display = "flex";
+}
+
+function hideLogin() {
+  $("loginScreen").style.display = "none";
+}
+
+async function login(password) {
+  $("error").textContent = "";
+  $("loginButton").textContent = "PLEASE WAIT...";
+  $("loginButton").disabled = true;
+
+  await initializeSound();
+
+  try {
+    const response = await fetch(API+"/dashboard-login", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({password})
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.token)
+      throw new Error(data.error || "Login failed. Check password.");
+
+    token = data.token;
+    sessionStorage.setItem(SESSION_KEY,token);
+    hideLogin();
+
+    knownOrderIds = new Set();
+    firstLoad = true;
+
+    await loadOrders();
+    startWelcomeCycle();
+  } catch(error) {
+    $("error").textContent = error.message || "Unable to login.";
+  } finally {
+    $("loginButton").textContent = "LOGIN";
+    $("loginButton").disabled = false;
+  }
+}
+
+$("loginForm").addEventListener("submit",event => {
+  event.preventDefault();
+  login($("password").value);
+});
+
+function logout() {
+  stopWelcomeCycle();
+  token = null;
+  sessionStorage.removeItem(SESSION_KEY);
+  knownOrderIds.clear();
+  $("orderPopup").classList.remove("show");
+  showLogin();
+}
+
+/* ORDER CARD */
+function orderCard(order) {
+  const orderNo = order.order_number || ("OD-"+order.order_id);
+  const customer = order.customer_name || "Customer";
+  const phone = order.customer_phone || "Not available";
+  const total = order.total ? "₹"+order.total : "Not available";
+  const items = formatItems(order.items_json);
+  const updated = formatDate(order.updated_at);
+  const status = order.status || "Unknown";
+
+  return `
+    <div class="order-card">
+      <div class="order-title">${escapeHTML(orderNo)} · ${escapeHTML(customer)}</div>
+      <div class="order-info">
+        Customer phone: ${escapeHTML(phone)}<br>
+        ${items}<br>
+        Amount: ${escapeHTML(total)}<br>
+        Updated: ${escapeHTML(updated)}<br>
+      </div>
+      <span class="status-tag">${escapeHTML(status.toUpperCase())}</span>
+    </div>`;
+}
+
+/* RENDER ORDERS */
+function renderOrders(orders) {
+  const groups = {new:[],work:[],ready:[],done:[],cancelled:[]};
+
+  orders.forEach(order => {
+    groups[statusGroup(order.status)].push(order);
+  });
+
+  const completedToday = groups.done.filter(order =>
+    isToday(order.updated_at)
+  );
+
+  $("nNew").textContent = groups.new.length;
+  $("nWork").textContent = groups.work.length;
+  $("nReady").textContent = groups.ready.length;
+  $("nDone").textContent = completedToday.length;
+  $("nCancelled").textContent = groups.cancelled.length;
+
+  $("newCount").textContent = groups.new.length;
+  $("workCount").textContent = groups.work.length;
+  $("readyCount").textContent = groups.ready.length;
+  $("doneCount").textContent = completedToday.length;
+
+  const emptyIcon = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+      <rect x="3" y="5" width="18" height="14" rx="2"/>
+      <path d="M8 10h8M8 14h5"/>
+    </svg>`;
+
+  $("newOrders").innerHTML = groups.new.length
+    ? groups.new.map(orderCard).join("")
+    : `<div class="empty">${emptyIcon}No new orders</div>`;
+
+  $("workOrders").innerHTML = groups.work.length
+    ? groups.work.map(orderCard).join("")
+    : `<div class="empty">${emptyIcon}No processing orders</div>`;
+
+  $("readyOrders").innerHTML = groups.ready.length
+    ? groups.ready.map(orderCard).join("")
+    : `<div class="empty">${emptyIcon}No ready orders</div>`;
+
+  $("doneOrders").innerHTML = completedToday.length
+    ? completedToday.map(orderCard).join("")
+    : `<div class="empty">${emptyIcon}No completed orders today</div>`;
+}
+
+/* LOAD LIVE ORDERS */
+async function loadOrders() {
+  if (!token || loading) return;
+
+  loading = true;
+  $("connection").textContent = "● UPDATING...";
+
+  try {
+    const response = await fetch(API+"/orders", {
+      method:"GET",
+      headers:{"Authorization":"Bearer "+token}
+    });
+
+    if (response.status === 401) {
+      logout();
+      throw new Error("Session expired. Please login again.");
+    }
+
+    if (!response.ok)
+      throw new Error("Unable to load orders. HTTP "+response.status);
+
+    const data = await response.json();
+
+    if (!data.ok || !Array.isArray(data.orders))
+      throw new Error("Unexpected order response.");
+
+    const orders = data.orders;
+    const currentIds = new Set(
+      orders.map(order => String(order.order_id))
+    );
+
+    if (!firstLoad) {
+      const newOrders = orders.filter(order =>
+        !knownOrderIds.has(String(order.order_id))
+      );
+
+      if (newOrders.length) {
+        const newestOrder = newOrders[0];
+        showNewOrder(newestOrder);
+      }
+    }
+
+    knownOrderIds = currentIds;
+    firstLoad = false;
+
+    renderOrders(orders);
+
+    $("connection").textContent =
+      "● LIVE · LAST UPDATED "+new Date().toLocaleTimeString("en-IN");
+
+  } catch(error) {
+    console.error(error);
+    $("connection").textContent = "● CONNECTION ERROR";
+  } finally {
+    loading = false;
+  }
+}
+
+/* CLOCK AND DATE */
+function updateClock() {
+  const now = new Date();
+
+  $("clock").textContent = now.toLocaleTimeString("en-IN", {
+    hour:"2-digit",minute:"2-digit",second:"2-digit"
+  });
+
+  $("date").textContent = now.toLocaleDateString("en-IN", {
+    weekday:"long",day:"2-digit",month:"short",year:"numeric"
+  });
+}
+
+updateClock();
+setInterval(updateClock,1000);
+
+/* SOUND ACTIVATION ATTEMPT */
+initializeSound();
+
+if (token) {
+  hideLogin();
+  loadOrders();
+  startWelcomeCycle();
+} else {
+  showLogin();
+}
+
+/* AUTO REFRESH EVERY 10 SECONDS */
+setInterval(() => {
+  if (token) loadOrders();
+},10000);
+
+</script>
+</body>
+</html>
