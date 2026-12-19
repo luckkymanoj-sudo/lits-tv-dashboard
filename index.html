@@ -418,8 +418,8 @@ button.logout {
   align-items:center;
   justify-content:center;
   padding:20px;
-  background:rgba(17,37,61,.38);
-  backdrop-filter:blur(6px);
+  background:radial-gradient(circle at 50% 42%,rgba(19,155,112,.16),transparent 42%),rgba(17,37,61,.48);
+  backdrop-filter:blur(8px);
   opacity:0;
   visibility:hidden;
   pointer-events:none;
@@ -436,14 +436,19 @@ button.logout {
   padding:32px 25px;
   text-align:center;
   border-radius:22px;
-  border:2px solid #16b77e;
-  background:linear-gradient(145deg,#fff,#f0f8ff);
-  box-shadow:0 0 25px #00b87933,0 15px 55px #12345a33;
+  border:1px solid #bcebd9;
+  background:radial-gradient(circle at 50% 0%,#f0fff8 0,#fff 52%,#f5faff 100%);
+  box-shadow:0 0 0 8px #16b77e12,0 0 48px #00b87945,0 22px 70px #071e383d;
   transform:scale(.65);
   opacity:0;
   transition:transform .4s cubic-bezier(.2,1.5,.5,1),opacity .3s;
   position:relative;
   overflow:hidden;
+}
+
+.popup-box:after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 28%,#16b77e12,transparent 35%);
 }
 
 #orderPopup.show .popup-box {
@@ -466,9 +471,9 @@ button.logout {
 }
 
 .check-circle {
-  width:82px;
-  height:82px;
-  margin:0 auto 18px;
+  width:88px;
+  height:88px;
+  margin:0 auto 20px;
   border-radius:50%;
   display:flex;
   align-items:center;
@@ -476,8 +481,14 @@ button.logout {
   background:linear-gradient(145deg,#00e9a0,#079c69);
   box-shadow:0 0 0 9px #00e6a022,0 0 35px #00e6a099;
   position:relative;
-  animation:popCheck .55s cubic-bezier(.2,1.5,.5,1) both;
+  animation:popCheck .65s cubic-bezier(.2,1.5,.5,1) both,checkPulse 1.8s ease-out .65s infinite;
 }
+
+.check-circle:before,.check-circle:after {
+  content:"";position:absolute;inset:-9px;border:2px solid #16b77e55;border-radius:50%;
+  animation:ringBurst 1.15s ease-out .25s both;
+}
+.check-circle:after {animation-delay:.48s}
 
 .check-circle svg {
   width:48px;
@@ -487,7 +498,13 @@ button.logout {
   stroke-width:5;
   stroke-linecap:round;
   stroke-linejoin:round;
+  stroke-dasharray:52;stroke-dashoffset:52;
+  animation:drawTick .48s ease-out .42s forwards;
 }
+
+@keyframes drawTick {to {stroke-dashoffset:0}}
+@keyframes checkPulse {0%,100%{box-shadow:0 0 0 9px #00e6a022,0 0 35px #00e6a066}50%{box-shadow:0 0 0 14px #00e6a010,0 0 48px #00e6a099}}
+@keyframes ringBurst {0%{transform:scale(.72);opacity:.8}100%{transform:scale(1.55);opacity:0}}
 
 @keyframes popCheck {
   0% {transform:scale(0) rotate(-30deg)}
@@ -530,6 +547,22 @@ button.logout {
   letter-spacing:1px;
   position:relative;
 }
+
+/* CONFETTI BLAST AROUND THE ORDER CONFIRMATION */
+.popup-confetti {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.popup-confetti i {position:absolute;top:48%;left:50%;width:8px;height:13px;border-radius:3px;opacity:0}
+#orderPopup.show .popup-confetti i {animation:confettiBlast 1.45s cubic-bezier(.12,.72,.2,1) both}
+.popup-confetti i:nth-child(1){--x:-175px;--y:-115px;background:#16b77e;--r:220deg}
+.popup-confetti i:nth-child(2){--x:165px;--y:-125px;background:#3985d6;--r:140deg;animation-delay:.04s}
+.popup-confetti i:nth-child(3){--x:-205px;--y:15px;background:#f0b544;--r:280deg;animation-delay:.08s}
+.popup-confetti i:nth-child(4){--x:200px;--y:20px;background:#16b77e;--r:190deg;animation-delay:.02s}
+.popup-confetti i:nth-child(5){--x:-140px;--y:125px;background:#ef8d70;--r:320deg;animation-delay:.06s}
+.popup-confetti i:nth-child(6){--x:145px;--y:125px;background:#3985d6;--r:240deg;animation-delay:.1s}
+.popup-confetti i:nth-child(7){--x:-75px;--y:-155px;background:#f0b544;--r:160deg;animation-delay:.03s}
+.popup-confetti i:nth-child(8){--x:85px;--y:-160px;background:#16b77e;--r:300deg;animation-delay:.07s}
+.popup-confetti i:nth-child(9){--x:-225px;--y:-75px;background:#3985d6;--r:210deg;animation-delay:.12s}
+.popup-confetti i:nth-child(10){--x:225px;--y:-80px;background:#ef8d70;--r:120deg;animation-delay:.05s}
+@keyframes confettiBlast {0%{transform:translate(0,0) rotate(0) scale(.2);opacity:0}12%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1);opacity:0}}
 
 .popup-spark {
   position:absolute;
@@ -925,6 +958,7 @@ button.logout {
 <div id="orderPopup">
   <div class="popup-box">
 
+    <div class="popup-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <span class="popup-spark spark-one">✦</span>
     <span class="popup-spark spark-two">✧</span>
     <span class="popup-spark spark-three">✧</span>
@@ -1087,7 +1121,7 @@ async function initializeSound() {
   }
 }
 
-/* CASH COUNTER TRING-TRING SOUND */
+/* DISTINCT LITS NEW-ORDER CELEBRATION CHIME */
 async function playNotification() {
   try {
     if (!audioContext) {
@@ -1105,30 +1139,31 @@ async function playNotification() {
     soundEnabled = true;
     const now = audioContext.currentTime;
 
-    function chime(frequency, start, duration, volume) {
-      const osc = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(frequency, now + start);
-
-      gain.gain.setValueAtTime(0.001, now + start);
-      gain.gain.linearRampToValueAtTime(volume, now + start + 0.025);
-      gain.gain.exponentialRampToValueAtTime(
-        0.001, now + start + duration
-      );
-
-      osc.connect(gain);
-      gain.connect(audioContext.destination);
-      osc.start(now + start);
-      osc.stop(now + start + duration + 0.03);
+    function bellNote(frequency, start, duration, volume) {
+      // Soft bell fundamental with two bright overtones for a premium, recognisable alert.
+      [
+        {ratio:1,level:1,type:"sine"},
+        {ratio:2.01,level:.24,type:"sine"},
+        {ratio:3.92,level:.08,type:"triangle"}
+      ].forEach(part => {
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.type = part.type;
+        osc.frequency.setValueAtTime(frequency * part.ratio, now + start);
+        gain.gain.setValueAtTime(.0001, now + start);
+        gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume * part.level), now + start + .018);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + start + duration);
+        osc.connect(gain); gain.connect(audioContext.destination);
+        osc.start(now + start); osc.stop(now + start + duration + .04);
+      });
     }
 
-    chime(1046, 0.00, 0.32, 0.28);
-    chime(1318, 0.16, 0.38, 0.25);
-    chime(1568, 0.42, 0.48, 0.24);
-    chime(1318, 0.85, 0.38, 0.25);
-    chime(1568, 1.08, 0.50, 0.23);
+    // Three-note rising signature followed by a warm resolving note.
+    bellNote(784, 0.00, .62, .19);
+    bellNote(988, .17, .68, .18);
+    bellNote(1175, .38, .82, .18);
+    bellNote(1568, .72, .95, .14);
+    bellNote(1175, 1.18, .72, .12);
 
   } catch(error) {
     console.log("Notification sound error:",error);
